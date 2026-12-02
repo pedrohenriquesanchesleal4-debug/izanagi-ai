@@ -20,6 +20,14 @@ izanagi --version
 
 > O pacote é publicado como `izanagi-ai`; bins: `izanagi` e `izanagi-ai`.
 
+A instalação global já deixa Claude Code, Antigravity, OpenCode e Codex prontos pelo `postinstall`. Se o seu npm bloquear scripts de instalação (npm 11 avisa com `allow-scripts`), rode uma vez:
+
+```bash
+izanagi setup                # ativa o orquestrador e as skills em todas as CLIs desta máquina
+```
+
+O próprio CLI avisa quando o setup global está faltando ou numa versão anterior ao pacote.
+
 ---
 
 ## Executar sem API key

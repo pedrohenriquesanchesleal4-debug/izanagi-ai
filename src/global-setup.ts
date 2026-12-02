@@ -124,6 +124,25 @@ function mergeJson(file: string, apply: (cfg: Record<string, unknown>) => boolea
   return true;
 }
 
+/**
+ * Aviso de 1 linha quando a instalação global falta ou ficou para trás.
+ *
+ * O setup global roda no `postinstall` de `npm i -g`. O npm 11 já avisa que
+ * scripts de instalação precisam de aprovação (`allow-scripts`); quando passar
+ * a bloquear, quem instala fica sem skills nas CLIs e sem saber por quê. Este
+ * aviso fecha essa lacuna sem rodar nada sozinho. Devolve `null` quando está em dia.
+ */
+export function globalSetupHint(opts: { home?: string; packageDir?: string } = {}): string | null {
+  const home = opts.home ?? os.homedir();
+  const version = readVersion(opts.packageDir ?? getPackageDir());
+  const file = path.join(home, '.izanagi', 'VERSION');
+  const installed = fs.existsSync(file) ? fs.readFileSync(file, 'utf-8').trim() : '';
+  if (installed === version) return null;
+  return installed
+    ? `[Izanagi AI] skills globais na v${installed}, pacote na v${version}: rode \`izanagi setup\` para atualizar todas as CLIs.`
+    : '[Izanagi AI] setup global ainda não rodou nesta máquina (o npm pode ter bloqueado o postinstall): rode `izanagi setup` para ativar em todas as CLIs.';
+}
+
 export function setupGlobal(opts: GlobalSetupOptions = {}): GlobalSetupResult {
   const home = opts.home ?? os.homedir();
   const packageDir = opts.packageDir ?? getPackageDir();

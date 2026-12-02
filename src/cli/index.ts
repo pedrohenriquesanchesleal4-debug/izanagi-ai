@@ -10,7 +10,7 @@ import { runCommand } from './commands/run.js';
 import { createCommand } from './commands/create.js';
 import { chatCommand } from './commands/chat.js';
 import { exportCommand } from './commands/export.js';
-import { setupGlobal } from '../global-setup.js';
+import { setupGlobal, globalSetupHint } from '../global-setup.js';
 import { agentCommand } from './commands/agent.js';
 import { skillCommand } from './commands/skill.js';
 import { workflowCommand } from './commands/workflow.js';
@@ -71,6 +71,17 @@ export async function runCLI(args: string[]): Promise<void> {
   const raw = args[0] || 'help';
   const command = raw.toLowerCase();
   const rest = args.slice(1);
+
+  // Aviso de setup global pendente: só em terminal de verdade, nunca em teste nem no próprio setup.
+  if (!['setup', 'version', '-v', '--version'].includes(command)
+    && process.stderr.isTTY && !process.env.NODE_TEST_CONTEXT && process.env.IZANAGI_NO_SETUP_HINT !== '1') {
+    try {
+      const hint = globalSetupHint();
+      if (hint) console.error(`\x1b[33m${hint}\x1b[0m`);
+    } catch {
+      // aviso é cortesia: nunca derruba o comando
+    }
+  }
 
   switch (command) {
     case 'init':
@@ -218,6 +229,17 @@ export async function runCLI(args: string[]): Promise<void> {
       break;
 
     case 'setup': {
+      if (rest.includes('--help') || rest.includes('-h')) {
+        console.log([
+          '',
+          'Uso: izanagi setup [--cli=claude,antigravity,opencode,codex]',
+          '',
+          '  Instala o catálogo de skills em ~/.izanagi/skills e deixa o orquestrador como agente padrão',
+          '  em toda CLI detectada nesta máquina. Rode de novo depois de atualizar o pacote.',
+          '',
+        ].join('\n'));
+        break;
+      }
       // Escopo do usuário: toda CLI instalada fica pronta em qualquer projeto.
       const only = rest.find((a) => a.startsWith('--cli='))?.slice(6).split(',').filter(Boolean);
       console.log('\n\x1b[36m=== Izanagi AI: setup global (todas as CLIs desta máquina) ===\x1b[0m\n');
