@@ -71,7 +71,7 @@ Skills da sua especialidade:
 
 ## Chains
 
-- `fullstack`: memoria-projeto, software-architect, data-engineering, impeccable, frontend, emil-kowalski, editorial-layout, conversion-copywriting, ui-ux-pro-max, signature-experience, anti-ai-slop, security-privacy, payments-billing, qa
+- `fullstack`: memoria-projeto, signature-experience, software-architect, data-engineering, impeccable, frontend, emil-kowalski, editorial-layout, conversion-copywriting, ui-ux-pro-max, anti-ai-slop, security-privacy, payments-billing, qa
 - `implement`: memoria-projeto, tdd, agentic-coding, qa
 - `bug`: memoria-projeto, systematic-debugging, tdd, agentic-coding
 - `refactor`: memoria-projeto, systematic-debugging, tdd, qa
