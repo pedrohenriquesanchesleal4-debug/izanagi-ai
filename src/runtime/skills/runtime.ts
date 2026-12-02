@@ -158,7 +158,11 @@ const SITE_OPT_OUT_PATTERNS = [
   /\bbasic[oa]\b/,
   /\bwireframe\b/,
   /\bestatic[oa]\b/,
-  /\bno estilo d[aeo]\b/,
+  /\bno estilo d[aeo]s?\b/,
+  /\bestilo (minimalista|brutalista|corporativo|retro|vintage|clean|flat|material|bootstrap|neobrutalista|editorial|swiss|y2k)\b/,
+  /\b(parecido|igual|semelhante) (com|a|ao)\b/,
+  /\binspirad[oa] (em|no|na|nos|nas)\b/,
+  /\b(usando|use|com) (o )?(meu|nosso) (design system|template|tema|layout)\b/,
   /\bsem signature\b/,
 ];
 

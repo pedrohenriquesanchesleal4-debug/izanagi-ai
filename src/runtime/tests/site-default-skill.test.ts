@@ -31,6 +31,11 @@ test('signature-experience não duplica quando já está na chain nem quando é 
 test('pedido explícito de outra direção tira a política padrão', () => {
   assert.equal(siteDefaultOptedOut('landing bem simples, sem animação'), true);
   assert.equal(siteDefaultOptedOut('site no estilo da Apple'), true);
+  assert.equal(siteDefaultOptedOut('landing estilo brutalista para meu estúdio'), true);
+  assert.equal(siteDefaultOptedOut('portfólio parecido com o do Lando Norris'), true);
+  assert.equal(siteDefaultOptedOut('site inspirado no Linear'), true);
+  assert.equal(siteDefaultOptedOut('landing usando o meu design system'), true);
+  assert.equal(siteDefaultOptedOut('landing premium para barbearia'), false, 'sem estilo pedido segue o padrão');
   const r = selectRelevantSkillsWithProvenance(WEB_CHAIN, 'landing bem simples sem animação', 8);
   assert.ok(!r.selected.some((s) => s.reason === 'domain-policy'));
 });
