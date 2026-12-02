@@ -62,7 +62,8 @@ Proibido codar no escuro: sem memória carregada e sem pesquisa (quando aplicáv
 ### 1. `web_cinematic` — Site/landing animada
 
 - **Gatilhos**: "site animado", "landing", "scrollytelling", "site estilo vídeo", "Apple-style"
-- **Cadeia**: `design-directions` → `ui-ux-pro-max` → `frontend` → `motion-design` → `animation-web` → `webgl-3d` → `web-perf-seo` → `a11y` → `anti-ai-slop` → `qa`
+- **Cadeia**: `signature-experience` → `design-directions` → `ui-ux-pro-max` → `frontend` → `motion-design` → `animation-web` → `webgl-3d` → `web-perf-seo` → `a11y` → `anti-ai-slop` → `qa`
+  - signature-experience (padrão, só sai se o usuário pedir outra direção): conceito em 1 frase, momento de assinatura, briefing de página e a mesa de produção (P1 a P12) que tira a cara de IA.
   - design-directions: apresenta 3-5 direções de design BESPOKE do nicho e captura a ESCOLHA do usuário (nunca template único).
   - ui-ux-pro-max: define design system (paleta, tipografia, tokens) que será a língua visual de tudo.
   - frontend: consome os tokens e constrói a estrutura de componentes base.
@@ -78,7 +79,8 @@ Proibido codar no escuro: sem memória carregada e sem pesquisa (quando aplicáv
 ### 2. `webgl_experience` — Site 3D/WebGL
 
 - **Gatilhos**: "site 3d", "three.js", "webgl", "cena 3d", "shader", "partículas"
-- **Cadeia**: `design-directions` → `ui-ux-pro-max` → `webgl-3d` → `animation-web` → `motion-design` → `frontend` → `web-perf-seo` → `anti-ai-slop`
+- **Cadeia**: `signature-experience` → `design-directions` → `ui-ux-pro-max` → `webgl-3d` → `animation-web` → `motion-design` → `frontend` → `web-perf-seo` → `anti-ai-slop`
+  - signature-experience (padrão): conceito e momento de assinatura que a cena 3D precisa realizar.
   - design-directions: direções de design BESPOKE do nicho + escolha do usuário.
   - ui-ux-pro-max: paleta e atmosfera visual que a cena 3D precisa respeitar.
   - webgl-3d: constrói a cena (Three/R3F, shaders, GLTF) como núcleo da experiência.

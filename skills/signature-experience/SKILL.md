@@ -1,6 +1,6 @@
 ---
 name: signature-experience
-description: "Direção para sites extraordinários, não só corretos: um conceito visual que só serve para aquele negócio, um momento de assinatura (a interação que a pessoa comenta depois), técnicas de movimento escolhidas pelo conceito (WebGL, scroll scrubbing, tipografia cinética, sequência de imagens, SVG que se desenha, cursor reativo) e prova por screenshot e quadros. Use em toda landing, site institucional, portfólio ou lançamento, antes de escrever o HTML."
+description: "Direção para sites extraordinários, não só corretos: um conceito visual que só serve para aquele negócio, um momento de assinatura (a interação que a pessoa comenta depois), técnicas de movimento escolhidas pelo conceito (WebGL, scroll scrubbing, tipografia cinética, sequência de imagens, SVG que se desenha, cursor reativo) e prova por screenshot e quadros. Skill padrão de toda landing, site institucional, portfólio ou lançamento: leia antes de escrever o HTML e só troque de direção se o usuário pedir. Inclui a mesa de produção (P1 a P12) medida em Apple, Awwwards e estúdios."
 triggers:
   - "site extraordinário / memorável / nível awwwards"
   - "não quero cara de site feito com IA"
@@ -15,7 +15,9 @@ capabilities:
 
 # Signature Experience: do correto ao memorável
 
-Site correto não é lembrado. Fugir dos sinais de IA (`anti-ai-slop`) só tira o que denuncia; esta skill coloca o que marca. O que separa um site premiado de um site "bonito de IA" não é paleta: é **um conceito** e **um momento**.
+Site correto não é lembrado. Fugir dos sinais de IA (`anti-ai-slop`) só tira o que denuncia; esta skill coloca o que marca. O que separa um site premiado de um site "bonito de IA" não é paleta: é **um conceito**, **um momento** e **o acabamento de uma equipe de produção**.
+
+**Skill padrão de todo site.** Em landing, site institucional, portfólio ou lançamento, ela é lida antes de qualquer outra skill de design (o runtime a coloca primeiro). Só troque a direção quando o usuário pedir outra coisa ("simples", "sem animação", "no estilo de X"); nesse caso siga o pedido e mantenha só o Passo 5.
 
 ## Quando usar
 
@@ -36,7 +38,7 @@ Regra: se o conceito serviria para outro negócio do mesmo setor, ele ainda é g
 
 ## Passo 2: o momento de assinatura
 
-Uma interação, de preferência na primeira dobra, que realiza o conceito. Para pedir ou executar um efeito sem improvisar, use a **biblioteca de receitas E1 a E16** no fim de `references.md` (objeto 3D de produto, matéria com granulado, tipografia cinética, ladrilhos diagonais, orbe de elementos, retrato com mapa técnico, figura de partículas que vira poeira, cursor com rastro de caracteres, botão com shader, frase partida ao redor de um objeto que acende, título atrás do recorte do sujeito, abertura com a marca e anotações no objeto, capítulos de tela cheia por serviço, palavras em órbita, recorte invadindo a grade, mapa de módulos com fio de luz). **Antes de entregar, passe pelo "Limite de movimento"** (no mesmo arquivo): movimento que atrapalha o uso é pior que página parada. **Antes de codar, escreva o briefing de página em 1 parágrafo** (molde no mesmo arquivo) e mostre ao usuário. Exatamente **uma** principal e no máximo **duas** de apoio na página. Exemplos por técnica:
+Uma interação, de preferência na primeira dobra, que realiza o conceito. Para pedir ou executar um efeito sem improvisar, use a **biblioteca de receitas E1 a E25** no fim de `references.md` (objeto 3D de produto, matéria com granulado, tipografia cinética, ladrilhos diagonais, orbe de elementos, retrato com mapa técnico, figura de partículas que vira poeira, cursor com rastro de caracteres, botão com shader, frase partida ao redor de um objeto que acende, título atrás do recorte do sujeito, abertura com a marca e anotações no objeto, capítulos de tela cheia por serviço, palavras em órbita, recorte invadindo a grade, mapa de módulos com fio de luz, universo por variante, cursor que revela a camada de baixo, mundo 3D com câmera que viaja, objetos com física ao clique, saída em gênio, túnel de imagens, carrossel em arco, janela de mídia entre as palavras, índice que vira herói). **Antes de entregar, passe pelo "Limite de movimento"** (no mesmo arquivo): movimento que atrapalha o uso é pior que página parada. **Antes de codar, escreva o briefing de página em 1 parágrafo** (molde no mesmo arquivo) e mostre ao usuário. Exatamente **uma** principal e no máximo **duas** de apoio na página. Exemplos por técnica:
 
 | Técnica | Quando serve | Implementação |
 |---|---|---|
@@ -55,6 +57,16 @@ Bibliotecas: GSAP (ScrollTrigger, SplitText; gratuito), Lenis (scroll suave), OG
 ## Direção pronta para landing de conversão: Premium Noir & Gold
 
 Para landing de serviço premium, saúde estética, consultoria, infoproduto ou evento ao vivo, comece pela direção **Premium Noir & Gold** em `references.md` (nesta pasta): fundo preto quente, ouro metálico com brilho, luz dourada, foto real recortada com sobreposição técnica, ícones 3D dourados e peças de scroll que contam a história (caminho que se desenha, linha do tempo que acende, contador ligado ao scroll, cards empilháveis, antes/depois, contagem regressiva, faixa diagonal). Tem receitas de código prontas. Adapte o conceito ao negócio; a gramática visual vem pronta. **Depois das peças, aplique a camada de acabamento A1 a A10** (entrada coreografada, herói em 3 planos, grão e luz no cursor, palavra-chave em metal, microinteração, costura entre seções, toda imagem servindo ao conceito, nav em pílula, frase em 2 tons, wordmark gigante no rodapé): é ela que tira a página do "está legal, mas falta algo".
+
+Fora de conversão premium, escolha entre as **direções vistas nos melhores sites** (seção "Direções de estúdio" em `references.md`): Oliva e osso editorial (marca pessoal, hospitalidade), Claro com objeto 3D lustroso (estúdio, tecnologia), Mundo monocromático 3D (marca com universo próprio), Mídia retrô como interface (portfólio, música, cultura), Arquivo e herança (marca com história). Cada uma tem paleta, tipografia e a peça que a sustenta.
+
+## Passo 2b: a mesa de produção (P1 a P12)
+
+O que uma equipe de estúdio faz e a IA pula, medido em Apple, Lusion, Igloo, Metalab, Lando Norris e Sites of the Day do Awwwards (dez/2026). Detalhe e números em `references.md`, seção "Mesa de produção". Aplique antes de entregar:
+
+P1 a interface é um objeto do mundo do negócio · P2 escala tipográfica de produção (display 80 a 190px, tracking negativo, 1 família + 1 de contraste) · P3 título curto que afirma, com ponto final · P4 linhas escalonadas · P5 mídia real ou produzida com direção de arte única · P6 a cor muda por capítulo · P7 dado vivo no lugar de rótulo decorativo · P8 navegação local em pílula · P9 índice que vira herói · P10 wordmark que se divide e se recolhe no nav · P11 controles de respeito (pausar vídeo, som desligado, movimento reduzido) · P12 assinatura humana (traço, legenda de lugar e ano).
+
+Marca que já existe: **extraia antes de inventar** (logo, padrão gráfico, embalagem, fachada, fotos de produto). Assets gerados por IA: um prompt de direção de arte só, mudando apenas a variante (receita "Pipeline de assets" em `references.md`).
 
 ## Passo 3: direção visual que serve ao conceito
 
@@ -78,13 +90,16 @@ Para landing de serviço premium, saúde estética, consultoria, infoproduto ou 
 npx -y playwright install chromium >/dev/null 2>&1
 npx -y playwright screenshot --full-page --wait-for-timeout=2500 index.html shot-full.png
 ```
+Para estudar referência antes de codar: com navegador disponível (Claude in Chrome, Playwright), abra 2 ou 3 sites do mesmo nicho na lista "Para estudar" de `references.md` ou no filtro de categoria do Awwwards, tire print do herói e de 2 pontos do scroll e anote o que cada um faz de P1 a P12. Sem navegador, diga isso e use a tabela de referências já analisadas; nunca descreva uma inspeção que não aconteceu.
+
 Para quadros do scroll: um script `page.evaluate(() => scrollTo(0, Y))` + `page.screenshot()` em 4 alturas, e o scanner do `anti-ai-slop` via `page.evaluate`.
 
 1. Screenshot da primeira dobra e de 3 pontos do scroll; **olhe as imagens** antes de reportar.
 2. Quadros da camada de acabamento: herói em repouso, no meio da entrada (~0,6s) e com o mouse sobre a foto; se forem iguais, a camada não existe.
-2. Quadros do momento de assinatura em 4 instantes (comprova que ele existe e se move).
-3. Rodar o scanner do `anti-ai-slop` (Geração 1 e 2) com a página rolada até o meio: **0 a 2 sinais**.
-4. Teste da lembrança: descreva o site em uma frase sem citar cor ou fonte. Se a frase for "uma landing limpa e elegante", volte ao passo 1.
+3. Quadros do momento de assinatura em 4 instantes (comprova que ele existe e se move).
+4. Rodar o scanner do `anti-ai-slop` (Geração 1 e 2) com a página rolada até o meio: **0 a 2 sinais**.
+5. Teste da equipe de produção: ponha o screenshot do herói ao lado de 1 referência estudada e liste 3 diferenças de acabamento (escala do título, mídia, detalhe vivo). Corrija as 3 antes de entregar.
+6. Teste da lembrança: descreva o site em uma frase sem citar cor ou fonte. Se a frase for "uma landing limpa e elegante", volte ao passo 1.
 
 ## Saída
 

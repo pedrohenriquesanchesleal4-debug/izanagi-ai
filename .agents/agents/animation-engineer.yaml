@@ -58,12 +58,13 @@ chains:
     - "memoria-projeto"
   webgl_scene:
     - "memoria-projeto"
-    - "webgl-3d"
     - "signature-experience"
+    - "webgl-3d"
     - "anti-ai-slop"
     - "memoria-projeto"
   motion_signature:
     - "memoria-projeto"
+    - "signature-experience"
     - "emil-kowalski"
     - "impeccable"
     - "motion-design"

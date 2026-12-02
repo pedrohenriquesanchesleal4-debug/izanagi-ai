@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  selectRelevantSkillsWithProvenance,
+  isSiteTask,
+  siteDefaultOptedOut,
+  SITE_DEFAULT_SKILL,
+} from '../skills/runtime.js';
+
+const WEB_CHAIN = [
+  'memoria-projeto', 'design-directions', 'impeccable', 'ui-ux-pro-max', 'frontend',
+  'react-next-practices', 'emil-kowalski', 'motion-design', 'web-perf-seo',
+  'accessibility-reviewer', 'anti-ai-slop', 'qa',
+];
+
+test('signature-experience entra primeiro em pedido de site mesmo fora da chain', () => {
+  const r = selectRelevantSkillsWithProvenance(WEB_CHAIN, 'cria uma landing page para uma cafeteria', 8);
+  assert.equal(r.selected[0].alias, SITE_DEFAULT_SKILL);
+  assert.equal(r.selected[0].reason, 'domain-policy');
+  assert.ok(r.selected.length <= 8);
+  assert.equal(r.selected.filter((s) => s.alias === SITE_DEFAULT_SKILL).length, 1, 'sem duplicata');
+});
+
+test('signature-experience não duplica quando já está na chain nem quando é explícita', () => {
+  const chain = [...WEB_CHAIN, SITE_DEFAULT_SKILL];
+  const r = selectRelevantSkillsWithProvenance(chain, 'site institucional de advocacia', 8, [SITE_DEFAULT_SKILL]);
+  assert.equal(r.selected[0].alias, SITE_DEFAULT_SKILL);
+  assert.equal(r.selected.filter((s) => s.alias === SITE_DEFAULT_SKILL).length, 1);
+});
+
+test('pedido explícito de outra direção tira a política padrão', () => {
+  assert.equal(siteDefaultOptedOut('landing bem simples, sem animação'), true);
+  assert.equal(siteDefaultOptedOut('site no estilo da Apple'), true);
+  const r = selectRelevantSkillsWithProvenance(WEB_CHAIN, 'landing bem simples sem animação', 8);
+  assert.ok(!r.selected.some((s) => s.reason === 'domain-policy'));
+});
+
+test('nó sem skill visual não recebe skill de design', () => {
+  const r = selectRelevantSkillsWithProvenance(['database', 'security-privacy'], 'backend do site da loja', 8);
+  assert.ok(!r.selected.some((s) => s.alias === SITE_DEFAULT_SKILL));
+});
+
+test('isSiteTask reconhece landing, portfólio e página de vendas, e ignora API', () => {
+  assert.equal(isSiteTask('quero um portfólio para fotógrafo'), true);
+  assert.equal(isSiteTask('página de vendas do meu curso'), true);
+  assert.equal(isSiteTask('criar endpoint REST de pedidos'), false);
+});

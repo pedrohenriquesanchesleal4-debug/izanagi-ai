@@ -1328,6 +1328,7 @@ const VISUAL_SKILL_TRIGGERS = new Set([
   'editorial-layout',
   'web-design-guidelines',
   'refero-styles',
+  'signature-experience',
 ]);
 
 export function buildNodePrompt(

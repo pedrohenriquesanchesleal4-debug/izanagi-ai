@@ -124,6 +124,19 @@ Noir & Gold não é o default de tudo. Vistas nos salvos, duas direções distin
 - **Editorial claro P&B** (loja de moda, produto): fundo branco ou off-white, tipografia grotesca grande em caixa alta, recorte do modelo em preto e branco como protagonista, 3 produtos por fileira; receita E15. Sem ouro.
 - **Serifa de alta-costura** (marca de prestígio, mentoria high ticket): fundo azul-petróleo quase preto, dourado queimado, serifa fina e alta com máscara por linha no título, indicador de capítulo (01/10) nas bordas; receitas E13 e E14. Custo de performance alto: um pin só.
 
+## Direções de estúdio (vistas nos melhores sites, dez/2026)
+
+Medidas em visita real com screenshot (lista completa em "Para estudar"). Cada direção vem com a peça que a sustenta: sem a peça, a paleta sozinha vira template.
+
+| Direção | Quando | Paleta e tipo | A peça que sustenta | Visto em |
+|---|---|---|---|---|
+| **Oliva e osso editorial** | marca pessoal, atleta, hospitalidade, boutique | oliva quase preto (#0E1201 a #282C20) que vira osso (#EEEBE2) entre capítulos; creme no texto; 1 acento elétrico (lima #D2FF00) ou nenhum; serifa display com personalidade + grotesca | vídeo ambiente real no herói, colagem de fotos com legenda "LUGAR, ANO", autógrafo que se desenha (P12) | landonorris.com, casamomo.at |
+| **Claro com objeto 3D lustroso** | estúdio, tecnologia, produto digital | lavanda quase branca (#F0F1FA), preto, 1 cor de material (azul cobalto); uma família só (Aeonik) | janela arredondada com objetos 3D que reagem ao cursor e ao clique (E20); título gigante escalonado | lusion.co |
+| **Mundo monocromático 3D** | marca com universo próprio, cripto, lançamento | uma família de cinza (gelo, névoa); texto pequeno em mono só para dados vivos | um único mundo 3D, câmera que viaja (E19), transição com separação RGB | igloo.inc |
+| **Mídia retrô como interface** | portfólio, música, cinema, cultura | preto de tubo, ruído, cores de capa de fita | a página é uma TV CRT; os projetos são fitas VHS num carrossel em arco (E23) | arcmarumo.com |
+| **Arquivo e herança** | marca com história (café, indústria, família) | marrom do produto (#2B1D16), creme, vermelho da marca; condensada em caixa alta com palavra pequena intercalada ("COFFEE that AWAKENS") | fotos de arquivo com borda de papel ligadas por linhas curvas e marcos de ano | deltacafes.com |
+| **Produto em palco escuro** | produto físico, eletrônico, lançamento | preto puro, texto #F5F5F7, cinza para a parte secundária da frase | vídeo de luz revelando o produto, galeria de destaques com vídeo e botão de pausa, zoom no detalhe pelo scroll | apple.com (página do iPhone 18 Pro) |
+
 ## Stack
 
 GSAP + ScrollTrigger (CDN), Lenis para scroll suave, nada de framework obrigatório. `prefers-reduced-motion` desliga pin/scrub e mostra o estado final de cada peça.
@@ -193,6 +206,30 @@ document.querySelectorAll('[data-mag]').forEach(b=>{const x=gsap.quickTo(b,'x',{
 Armadilhas vistas no render: o número gigante do plano de fundo cruzando o parágrafo (posicione atrás da foto, nunca atrás do texto, e esconda no mobile); `filter` animado com `gsap.to` partindo de `none` (vira preto, use `fromTo`); `::before` de check (`.card li::before`) vazando para listas numeradas dentro do card (zere `position`, `border` e `transform` na lista nova).
 
 **Prova da camada:** screenshot do herói em repouso, um quadro no meio da entrada (~0,6s) e um quadro com o mouse sobre a foto. Se os 3 quadros forem iguais, a camada não existe.
+
+
+## Mesa de produção (P1 a P12): o que separa site de estúdio de site de IA
+
+Medido em visita real (Apple, Lusion, Igloo, Metalab, Lando Norris, Casa Momo, Arc, Delta Cafés; dez/2026). A IA acerta paleta e grid e ainda assim entrega template, porque pula estas 12 decisões. Cada linha diz o que o estúdio faz, o número medido e onde foi visto.
+
+| # | Decisão | Como o estúdio faz (medido) | Visto em |
+|---|---|---|---|
+| P1 | **A interface é um objeto do mundo do negócio** | a página inteira vira uma coisa: TV CRT com fitas VHS, um iglu num mundo de gelo, um capacete sob o rosto do piloto | arcmarumo.com, igloo.inc, landonorris.com |
+| P2 | **Escala tipográfica de produção** | display de 80 a 192px com tracking negativo (-0,015em a -0,02em) e altura de linha 1,0 a 1,08; corpo 17px/25px; escala Apple: 96 · 80 · 48 · 28 · 17. Uma família principal e no máximo 1 de contraste (Mona Sans + serifa Brier; Basis Grotesque + PP Eiko; Lay Grotesk + El Pacre) | apple.com, lusion.co, metalab.com |
+| P3 | **Título curto que afirma** | 2 ou 3 palavras com ponto final ("Pro further.", "Most wanted.", "Get the highlights."); o nome do capítulo pequeno, na mesma família, só na abertura do capítulo. Nunca rótulo mono em caixa alta acima de todo título | apple.com |
+| P4 | **Linhas escalonadas** | título em 2 linhas com recuos diferentes ("Bold Ideas," recuada, "Brought to Life" encostada; "We make" / "interfaces" deslocada); parágrafo-manifesto com a primeira palavra em destaque e o resto recuado | lusion.co, metalab.com, casamomo.at |
+| P5 | **Mídia real ou produzida, nunca enfeite** | vídeo ambiente de verdade no herói (abajur aceso no quarto, sacas de café no armazém, feixe de luz no produto); arquivo da marca (fotos antigas, anúncios de época); 3D renderizado com o material certo | casamomo.at, deltacafes.com, apple.com |
+| P6 | **A cor muda por capítulo** | o fundo transita entre seções ligado ao scroll (oliva escuro para osso; preto para cinza claro), em vez de uma cor para a página toda | landonorris.com, apple.com |
+| P7 | **Dado vivo no lugar de rótulo decorativo** | hora local do estúdio ("LDN 2:20 PM", "17:28 SAST"), timecode que corre, "Sound: Off", próxima corrida; só dado real e atualizado, nunca texto mono de enfeite | metalab.com, arcmarumo.com, igloo.inc, landonorris.com |
+| P8 | **Navegação local em pílula** | pílula fixa com o nome do produto e o botão de compra; o logo encaixado no centro da pílula; menu e CTA como pílulas separadas | apple.com, deltacafes.com, lusion.co |
+| P9 | **Índice que vira herói** | a lista de clientes ou produtos é o herói: passar o mouse num nome troca fundo, mídia e título (E25) | metalab.com |
+| P10 | **Wordmark que se divide e se recolhe** | o nome em 2 metades nos cantos opostos do herói (CASA no alto à esquerda, MOMO embaixo à direita) sobre o vídeo; ao rolar vira o logo pequeno do nav | casamomo.at |
+| P11 | **Controles de respeito** | botão de pausar em todo vídeo que toca sozinho; som desligado por padrão com botão visível; `prefers-reduced-motion` com estado final | apple.com, igloo.inc |
+| P12 | **Assinatura humana** | o autógrafo do dono se desenha em neon sobre a foto; fotos em colagem com legenda "BARCELONA, 2024"; frase com assinatura manuscrita embaixo | landonorris.com |
+
+Stack observada (fingerprint no navegador): Lenis para rolagem suave em quase todos; WebGL em canvas próprio (Three.js ou motor da casa) para 3D; Rive para animações vetoriais interativas; vídeo em MP4 para o herói (Apple carrega 14 vídeos numa página e 18 elementos `sticky` para as cenas); Webflow ou Next.js por baixo. GSAP aparece embutido no bundle, raramente global. Conclusão para o agente: a ferramenta não é o diferencial; o diferencial é P1 a P12.
+
+Regra de uso: aplique no mínimo P2, P3, P4, P5, P8 e P11 em toda página; escolha mais 2 que sirvam ao conceito. P7 só com dado real.
 
 ---
 
@@ -314,6 +351,124 @@ Formato de cada receita: **Efeito** · **Quando usar** · **Técnica** · **Par�
 - Fallback: grade de cards numerados, sem linhas.
 - Prova: 2 quadros, antes e depois das linhas se desenharem.
 
+## E17 · Universo por variante (cardápio giratório, sabor, coleção)
+- Quando: restaurante, bebida, cosmético, qualquer catálogo com 3 a 8 variantes que têm cor própria (visto em 2 vídeos salvos: mesa giratória de restaurante e bebidas com 6 sabores, ambos com assets gerados por IA).
+- Técnica: a variante é um estado global. Trocar a variante muda tudo junto numa timeline de ~1s: a peça central gira ou troca (mesa giratória vista de cima, copo, frasco), o fundo e o acento mudam por variáveis CSS, a palavra gigante atrás do produto sai com blur e entra a nova ("SUSHI" vira "PIZZA"), ingredientes flutuam em parallax ao redor, o cartão lateral troca nome, descrição e preço. Setas, pontos coloridos de seleção, teclado (setas) e swipe no celular.
+- Parâmetros: assets da mesma sessão de direção de arte (mesma câmera, luz e fundo; ver "Pipeline de assets"); a rotação da mesa é `360 / N` graus por passo, com a imagem da variante seguinte trocada no meio do giro; região `aria-live="polite"` anuncia o nome da variante. Centralize a palavra gigante com `position:absolute; inset:0; display:grid; place-items:center`, nunca com `translate: -50% -50%`: o GSAP absorve esse translate ao animar `yPercent` e a palavra termina meia altura abaixo (visto em render).
+- Fallback: grade das variantes, cada uma com sua cor, sem troca animada.
+- Prova: 3 quadros, variante 1, meio da troca, variante 2 (fundo, palavra e produto diferentes).
+
+```js
+// E17 núcleo: um estado, uma timeline
+const V=[{word:'SUSHI',bg:'#1B0F0A',accent:'#E8A33D',img:'mesa-sushi.webp',name:'Omakase',price:'R$ 189'} /* ... */];
+let i=0;const root=document.documentElement,live=document.querySelector('[data-live]');
+function apply(n){i=(n+V.length)%V.length;const v=V[i];
+  document.querySelector('.ghost-word').textContent=v.word;
+  document.querySelector('.turntable img').src=v.img;
+  document.querySelector('[data-name]').textContent=v.name;document.querySelector('[data-price]').textContent=v.price;
+  root.style.setProperty('--bg',v.bg);root.style.setProperty('--accent',v.accent);live.textContent=v.name}
+function go(n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(n);
+  const v=V[(n+V.length)%V.length];
+  gsap.timeline({defaults:{ease:'expo.inOut'}})
+    .to('.turntable',{rotate:`+=${360/V.length}`,duration:1.1},0)
+    .to(root,{'--bg':v.bg,'--accent':v.accent,duration:.9},0)
+    .to('.ghost-word',{yPercent:-25,opacity:0,filter:'blur(12px)',duration:.4,ease:'power2.in'},0)
+    .add(()=>apply(n),.45)
+    .fromTo('.ghost-word',{yPercent:25,opacity:0,filter:'blur(12px)'},{yPercent:0,opacity:1,filter:'blur(0px)',duration:.6,ease:'expo.out'},.45)
+    .fromTo('.ingredient',{scale:.6,opacity:0},{scale:1,opacity:1,stagger:.05,duration:.6,ease:'back.out(1.6)'},.55);
+}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+```
+
+## E18 · Cursor que revela a camada de baixo (líquido)
+- Quando: marca pessoal, produto com "por dentro" (rosto e capacete, casa e planta baixa, tênis e solado), antes/depois que merece mais do que um slider (visto: Lando Norris, o cursor abre o capacete sobre o rosto; "liquid cursor reveal" da lista dos 10 efeitos salvos).
+- Técnica: duas imagens empilhadas no mesmo SVG; a de cima aparece só dentro de uma máscara feita por um rastro de círculos que seguem o cursor em cadeia, com filtro "goo" (blur mais matriz de alfa) que funde os círculos numa gota. Coordenadas do ponteiro convertidas com `getScreenCTM().inverse()` para respeitar o `slice`.
+- Parâmetros: 12 a 18 círculos, raio de 130 a 20 ao longo do rastro, lerp 0,35; só ponteiro fino; as duas imagens com o mesmo enquadramento.
+- Fallback: toque alterna as duas camadas; sem JS, só a foto principal.
+- Prova: 2 quadros, repouso e com o rastro aberto sobre o sujeito.
+
+```html
+<svg class="reveal" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Retrato do piloto; passe o mouse para ver o capacete">
+  <defs>
+    <filter id="goo"><feGaussianBlur stdDeviation="18"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -12"/></filter>
+    <mask id="reveal-mask"><g id="trail" filter="url(#goo)"></g></mask>
+  </defs>
+  <image href="retrato.webp" width="1000" height="1000" preserveAspectRatio="xMidYMid slice"/>
+  <image href="capacete.webp" width="1000" height="1000" preserveAspectRatio="xMidYMid slice" mask="url(#reveal-mask)"/>
+</svg>
+```
+```js
+const svg=document.querySelector('.reveal'),g=svg.querySelector('#trail'),pt=svg.createSVGPoint(),N=16;
+const dots=Array.from({length:N},(_,k)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('r',110*(1-k/N)+20);c.setAttribute('fill','#fff');g.appendChild(c);return{c,x:-500,y:-500}});
+let tx=-500,ty=-500;
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  svg.addEventListener('pointermove',e=>{pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());tx=p.x;ty=p.y});
+  svg.addEventListener('pointerleave',()=>{tx=ty=-500});
+  // na entrada os círculos nascem no ponteiro; sem isso o rastro chega riscando do canto (visto em render)
+  svg.addEventListener('pointerenter',e=>{pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());for(const d of dots){d.x=p.x;d.y=p.y}});
+  (function tick(){let x=tx,y=ty;for(const d of dots){d.x+=(x-d.x)*.35;d.y+=(y-d.y)*.35;d.c.setAttribute('cx',d.x);d.c.setAttribute('cy',d.y);x=d.x;y=d.y}requestAnimationFrame(tick)})();
+}
+```
+
+## E19 · Um mundo 3D só, com câmera que viaja
+- Quando: marca com universo próprio, lançamento, cripto, jogo (vistos: Igloo, com o iglu montado bloco a bloco; "3D page flythrough" da lista dos 10 efeitos salvos).
+- Técnica: uma cena Three.js para a página inteira; as seções são paradas de câmera num `CatmullRomCurve3`; o progresso do scroll (Lenis) vira `t` em `curve.getPointAt(t)` e a câmera olha para `getPointAt(t + 0.01)`. Textos de HUD entram com efeito de decodificação (letras aleatórias que assentam). Troca de capítulo com separação RGB e blur por 300ms.
+- Parâmetros: 4 a 6 paradas; DPR máx. 1,5; texto de leitura fica em HTML por cima, nunca dentro do canvas; som desligado por padrão (P11).
+- Fallback: vídeo renderizado do mesmo trajeto, com `poster`; sem WebGL, imagens estáticas de cada parada.
+- Prova: 3 quadros em paradas diferentes, mais 1 com o texto decodificando.
+
+```js
+// decodificação de texto (HUD). O elemento leva aria-label com o texto final.
+function decode(el,final,ms=900){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#',t0=performance.now();el.setAttribute('aria-label',final);
+  (function f(now){const p=Math.min(1,(now-t0)/ms),n=Math.floor(p*final.length);
+    el.textContent=final.slice(0,n)+[...final.slice(n)].map(c=>c===' '?' ':A[Math.random()*A.length|0]).join('');
+    if(p<1)requestAnimationFrame(f)})(t0)}
+```
+
+## E20 · Objetos com física que respondem ao clique
+- Quando: estúdio, produto lúdico, tecnologia; herói que convida a brincar (visto: Lusion, peças em cruz em azul, preto e branco dentro de uma janela arredondada; "object click momentum" da lista dos 10 efeitos).
+- Técnica: Three.js mais motor de física (Rapier ou cannon-es); 20 a 40 corpos com o mesmo formato e 3 materiais (brilhante, fosco, escuro); o cursor é um corpo cinemático que empurra; clique aplica impulso radial. A cena mora numa janela com cantos de 16 a 24px, não em tela cheia.
+- Parâmetros: gravidade leve para o centro; sombras pré-assadas; pausar a simulação fora da tela (`IntersectionObserver`).
+- Fallback: vídeo em loop da cena.
+- Prova: 2 quadros, antes e logo depois de um clique.
+
+## E21 · Saída em gênio
+- Quando: galerias e seções de projeto em portfólio; dá a sensação de "guardar" o conteúdo ("genie scroll" da lista dos 10 efeitos salvos).
+- Técnica: ao sair pelo topo, a seção estreita para um ponto como a janela minimizando: `clip-path` de `polygon(0 0,100% 0,100% 100%,0 100%)` para `polygon(0 0,100% 0,56% 100%,44% 100%)` mais `scaleY(.7)` com `transform-origin: top`, tudo em `scrub`.
+- Parâmetros: uma seção por vez; nunca em seção com formulário ou preço.
+- Fallback: saída normal.
+- Prova: 2 quadros, seção inteira e estreitando.
+
+## E22 · Túnel de imagens
+- Quando: portfólio com muitos trabalhos, arquivo, festival ("hyperspace tunnel" da lista dos 10 efeitos salvos).
+- Técnica: CSS 3D. Um palco `position: sticky` com `perspective: 800px`; as imagens são painéis nas paredes de um cilindro (`translateZ(-z) rotateZ(a) translateY(-R) rotateX(90deg)`), em anéis de 8 a 12; o scroll move o grupo inteiro em `translateZ` para a frente. Clique num painel abre o projeto.
+- Parâmetros: 24 a 60 imagens leves (WebP 600px); névoa com gradiente radial escuro no fundo para esconder o fim do túnel.
+- Fallback: grade de miniaturas.
+- Prova: 2 quadros em profundidades diferentes.
+
+## E23 · Carrossel em arco (fitas, capas, produtos)
+- Quando: portfólio, discografia, coleção; quando cada item tem capa forte (vistos: Arc, com capas de VHS numa TV CRT; "cylinder carousel" da lista dos 10 efeitos, Outpace).
+- Técnica: itens em `transform: rotateY(var(--a)) translateZ(var(--r))` dentro de um palco com `perspective`; a roda do mouse, o arraste e as setas giram o conjunto com inércia; o item do centro ganha cor e escala 1, os outros ficam escurecidos (`brightness(.5)`) e menores; a legenda embaixo troca com o item.
+- Parâmetros: 6 a 12 itens; raio de 40 a 60vw; no celular vira carrossel horizontal com snap.
+- Fallback: lista com capas.
+- Prova: 2 quadros, item 1 e item 3 no centro.
+
+## E24 · Janela de mídia entre as palavras
+- Quando: abertura de estúdio, manifesto com vídeo forte (vistos: Metalab; "clip-path reveal" da lista dos 10 efeitos).
+- Técnica: o título é partido em duas metades com uma janela estreita de vídeo no meio ("We" [vídeo] "Make"); ao rolar (`scrub`), a janela cresce por `clip-path: inset()` até a tela cheia e as palavras se afastam para as bordas.
+- Parâmetros: um pin só, de 100 a 150vh; o vídeo com `poster` e botão de pausar.
+- Fallback: título inteiro e vídeo abaixo.
+- Prova: 3 quadros, janela estreita, meio, tela cheia.
+
+## E25 · Índice que vira herói
+- Quando: agência, estúdio, marca com portfólio de clientes ou linha de produtos com nomes conhecidos (visto: Metalab).
+- Técnica: à esquerda, os nomes em pílulas; passar o mouse (ou focar com teclado) num nome troca o herói inteiro: fundo em vídeo desfocado com as cores do cliente, mídia do case num cartão, nome do cliente em serifa grande e a disciplina ("Product Design"). Troca por crossfade de 400ms, sem recarregar.
+- Parâmetros: 6 a 10 nomes; pré-carregar só o poster de cada case, o vídeo depois do hover; no celular vira lista com o case abrindo embaixo.
+- Fallback: lista de links para os cases.
+- Prova: 2 quadros com o mouse em clientes diferentes.
+
 ## Limite de movimento (o contrapeso)
 
 Um comentário numa análise de antes/depois de site resumiu a crítica certa: "de um site funcional para um site desfuncional", "exagero desnecessário", "ai slop". Movimento que prejudica o uso é pior que página parada. Antes de entregar, confirme:
@@ -339,3 +494,39 @@ Conteúdo: <textos reais> · Mídia: <fotos/modelo 3D disponíveis>
 Paleta e tipografia: <do DESIGN.md> · Restrições: <performance, mobile, acessibilidade>
 Prova exigida: <quadros conforme a receita>
 ```
+
+# Pipeline de assets com IA (quando não há foto do cliente)
+
+Visto em 3 vídeos salvos (restaurante com mesa giratória, bebidas com 6 sabores, site imobiliário "em 5 minutos"): os sites que não parecem IA usam IA para os assets com **direção de arte única**, e só depois escrevem o código.
+
+1. Detecte a capacidade: existe MCP ou ferramenta de geração de imagem ou vídeo conectada (Higgsfield ou outra)? Registre `available` ou `unavailable`. Sem ela, peça fotos ao usuário ou use banco com licença (regras de "Imagens" acima). Nunca diga que gerou o que não gerou.
+2. Escreva **um** prompt de direção de arte e reutilize em todas as imagens mudando só a variante: câmera (ex.: vista de cima, 50mm), luz (lateral quente), fundo, material da superfície, proporção. Ex.: "mesa giratória de madeira clara vista de cima, luz lateral quente, fundo escuro, 4 pratos de {variante}".
+3. Revise as imagens lado a lado antes de codar: mesma luz, mesma escala, sem texto ou marca de terceiro, mãos e objetos sem deformação. Descarte e gere de novo o que destoar.
+4. Vídeo de herói: 6 a 10s em loop, MP4 H.264 e WebM, com `poster`, `muted`, `playsinline` e botão de pausar (P11).
+5. Anote no código a origem de cada asset (ferramenta e prompt) para o cliente saber o que pode trocar por foto real depois.
+
+# Marca que já existe: extraia antes de inventar
+
+Visto no vídeo salvo do site feito para a Oakberry: o resultado não parece IA porque usa o que a marca já tem (o roxo, a faixa de chevrons da fachada, os copos reais, os cards de ingrediente na cor de cada fruta, a condensada da embalagem). Antes de escolher paleta:
+- Colete logo, padrão gráfico, embalagem, fachada ou loja, fotos de produto e o tom das redes sociais da marca.
+- Tire a paleta desses materiais (conta-gotas na embalagem, não "o que combina").
+- Transforme o padrão gráfico em elemento de interface (faixa, borda, divisor, textura), como a faixa de chevrons no topo do site.
+- Só invente o que a marca não tem; diga ao usuário o que foi extraído e o que foi criado.
+
+# Landing que vende (o que o visual não resolve)
+
+Visto no vídeo salvo sobre página de vendas (2.000 pessoas no link e 37 compras): página bonita perde venda no que vem depois do clique. Em landing de venda, confirme com o usuário: imagens leves e CDN; checkout em uma tela; parcelamento visível; Pix com QR e validade; 3D Secure no cartão; webhook com idempotência (pagamento não duplica); domínio de e-mail autenticado (SPF, DKIM) para o recibo não cair no spam; recuperação de carrinho; order bump; cobrança recorrente quando for assinatura. O design entrega o clique; isto entrega a venda. Implementação: skills `payments-billing` e `security-privacy`.
+
+# Para estudar (referências já analisadas com screenshot, dez/2026)
+
+| Site | O que estudar | Técnica observada |
+|---|---|---|
+| apple.com (página do iPhone 18 Pro) | escala tipográfica, títulos com ponto final, vídeo de herói, galeria de destaques com pausa, frase em 2 tons, zoom no detalhe | 14 vídeos MP4, 18 elementos sticky, canvas no visualizador do produto |
+| lusion.co | objetos 3D com física numa janela, título de 192px escalonado, uma família só | WebGL próprio, rolagem virtual |
+| igloo.inc | um mundo 3D, objeto que se monta, texto que decodifica, transição RGB | WebGL, HUD em mono com dado vivo |
+| landonorris.com | cursor que revela o capacete, autógrafo em neon, marquee em 2 fontes, fundo que muda por capítulo, colagem com legenda | Webflow, Lenis, Rive, WebGL |
+| metalab.com | índice de clientes que troca o herói, serifa fina escalonada, hora local no nav | Next.js, Lenis |
+| casamomo.at | wordmark dividido sobre vídeo ambiente, manifesto que acende palavra a palavra, foto arredondada que cresce | Lenis, vídeo |
+| arcmarumo.com | a página é uma TV CRT, capas de VHS em arco, timecode | WebGL |
+| deltacafes.com | arquivo da marca ligado por linhas e marcos de ano, faixa de embalagens coloridas, logo encaixado na pílula do nav | vídeo, colagem |
+| awwwards.com/websites/sites_of_the_day/ | filtrar pela categoria do nicho antes de criar | ponto de partida da pesquisa |

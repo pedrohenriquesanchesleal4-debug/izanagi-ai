@@ -71,8 +71,8 @@ Você possui as seguintes skills especializadas atribuídas (lidas sob demanda).
 ## Chains (fluxos de execução)
 
 - `scrollytelling`: memoria-projeto, reference-retrieval, animation-web, motion-design, browser-automation, webapp-testing, anti-ai-slop, memoria-projeto
-- `webgl_scene`: memoria-projeto, webgl-3d, signature-experience, anti-ai-slop, memoria-projeto
-- `motion_signature`: memoria-projeto, emil-kowalski, impeccable, motion-design, anti-ai-slop, memoria-projeto
+- `webgl_scene`: memoria-projeto, signature-experience, webgl-3d, anti-ai-slop, memoria-projeto
+- `motion_signature`: memoria-projeto, signature-experience, emil-kowalski, impeccable, motion-design, anti-ai-slop, memoria-projeto
 - `preloader`: memoria-projeto, animation-web, motion-design, memoria-projeto
 - `motion_ui`: impeccable, emil-kowalski, design-taste, web-design-guidelines, refero-styles
 - `video_generation`: remotion-video

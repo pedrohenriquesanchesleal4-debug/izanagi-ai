@@ -107,6 +107,7 @@ const DOMAIN_SKILL_SYNONYMS: Record<string, string[]> = {
   'ux-reviewer': ['ui', 'ux', 'frontend', 'landing', 'page', 'site', 'web', 'interface', 'tela', 'fluxo', 'conversao', 'checkout', 'onboarding', 'usabilidade', 'nielsen'],
   'motion-design': ['ui', 'frontend', 'landing', 'page', 'site', 'animacao', 'animation', 'scroll', 'gsap', 'motion', 'transicao', 'interacao', 'cinematic'],
   'animation-web': ['ui', 'frontend', 'landing', 'page', 'site', 'animacao', 'animation', 'scroll', 'scrollytelling', 'parallax', 'canvas', 'cinematic'],
+  'signature-experience': ['landing', 'site', 'website', 'portfolio', 'institucional', 'lancamento', 'marca', 'brand', 'hero', 'awwwards', 'premium', 'memoravel', 'conceito', 'cinematic'],
   'webgl-3d': ['3d', 'webgl', 'three', 'threejs', 'r3f', 'shader', 'glsl', 'particulas', 'canvas'],
   'web-forms': ['form', 'formulario', 'input', 'checkout', 'cadastro', 'login', 'wizard', 'validacao', 'zod'],
   'conversion-copywriting': ['landing', 'page', 'site', 'copy', 'copywriting', 'headline', 'cta', 'conversao', 'vendas', 'pricing', 'onboarding'],
@@ -136,6 +137,49 @@ const DOMAIN_SKILL_SYNONYMS: Record<string, string[]> = {
   'mobile-dev': ['mobile', 'ios', 'android', 'react-native', 'expo', 'flutter', 'pwa', 'celular'],
   database: ['banco', 'database', 'db', 'sql', 'postgres', 'postgresql', 'mysql', 'redis', 'schema', 'migration', 'migracao', 'tabela', 'query'],
 };
+
+/**
+ * Skill padrão de toda landing, site institucional, portfólio ou lançamento.
+ * Entra primeiro (reason `domain-policy`) sempre que a tarefa é um site e o
+ * nó já trabalha com skills visuais. Só sai quando o usuário pede outra coisa
+ * ("sem animação", "simples", "wireframe", "no estilo de X"): aí volta a
+ * disputar por relevância como qualquer outra.
+ */
+export const SITE_DEFAULT_SKILL = 'signature-experience';
+
+const SITE_TASK_TOKENS = new Set([
+  'landing', 'landingpage', 'site', 'sites', 'website', 'portfolio', 'portifolio',
+  'homepage', 'onepage', 'institucional', 'lancamento', 'hotsite', 'vitrine',
+]);
+
+const SITE_OPT_OUT_PATTERNS = [
+  /\bsem (animac|movimento|efeito)/,
+  /\b(bem |mais )?simples\b/,
+  /\bbasic[oa]\b/,
+  /\bwireframe\b/,
+  /\bestatic[oa]\b/,
+  /\bno estilo d[aeo]\b/,
+  /\bsem signature\b/,
+];
+
+const VISUAL_CANDIDATE_HINTS = new Set([
+  'design-directions', 'design-taste', 'anti-ai-slop', 'frontend', 'ui-ux-pro-max',
+  'editorial-layout', 'impeccable', 'emil-kowalski', 'motion-design', 'animation-web',
+  'webgl-3d', 'web-design-guidelines', 'refero-styles', SITE_DEFAULT_SKILL,
+]);
+
+/** A tarefa pede um site (landing, institucional, portfólio, lançamento)? */
+export function isSiteTask(task: string): boolean {
+  const tokens = tokenizeTask(task);
+  for (const t of tokens) if (SITE_TASK_TOKENS.has(t)) return true;
+  return /\bpagina de (vendas|captura|produto)\b/.test(normalizeText(task));
+}
+
+/** O usuário pediu explicitamente para não seguir a direção padrão? */
+export function siteDefaultOptedOut(task: string): boolean {
+  const norm = normalizeText(task);
+  return SITE_OPT_OUT_PATTERNS.some((re) => re.test(norm));
+}
 
 const STOPWORDS = new Set([
   'para', 'com', 'sem', 'uma', 'uns', 'umas', 'dos', 'das', 'nos', 'nas',
@@ -219,6 +263,16 @@ export function selectRelevantSkillsWithProvenance(
   const uniqueCandidates: string[] = [];
   const dropped: DroppedSkillEntry[] = [];
 
+  // Site sem opt-out: a skill padrão entra no topo da lista quando o nó já
+  // carrega skills visuais (nó de banco ou de segurança não ganha skill de design).
+  const siteDefault =
+    isSiteTask(task) &&
+    !siteDefaultOptedOut(task) &&
+    candidates.some((c) => typeof c === 'string' && VISUAL_CANDIDATE_HINTS.has(c.trim()));
+  if (siteDefault) {
+    candidates = [SITE_DEFAULT_SKILL, ...candidates];
+  }
+
   for (const c of candidates) {
     if (!c || typeof c !== 'string') continue;
     const trimmed = c.trim();
@@ -240,6 +294,18 @@ export function selectRelevantSkillsWithProvenance(
   const taskTokens = tokenizeTask(task);
 
   const selected: Array<{ alias: string; reason: SkillSelectionReason; score: number }> = [];
+
+  // 0. Direção padrão de site: sempre a primeira, nunca cortada pelo teto.
+  if (siteDefault && maxSkills > 0) {
+    selected.push({
+      alias: SITE_DEFAULT_SKILL,
+      reason: 'domain-policy',
+      score: Math.max(scoreSkillRelevance(SITE_DEFAULT_SKILL, taskTokens, normalizedTask), 10),
+    });
+    explicitSet.delete(SITE_DEFAULT_SKILL);
+    const at = uniqueCandidates.indexOf(SITE_DEFAULT_SKILL);
+    if (at >= 0) uniqueCandidates.splice(at, 1);
+  }
 
   // 1. Skills explícitas do contrato do nó entram primeiro (nunca descartadas em silêncio)
   for (const skill of uniqueCandidates) {

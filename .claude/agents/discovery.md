@@ -102,7 +102,7 @@ Você possui as seguintes skills especializadas atribuídas (lidas sob demanda).
 ## Chains (fluxos de execução)
 
 - `new_project`: brainstorming, deep-research, design-directions, ui-ux-pro-max, requirement-analyzer, frontend
-- `website`: brainstorming, deep-research, reference-retrieval, browser-automation, design-directions, ui-ux-pro-max, animation-web, frontend, signature-experience, anti-ai-slop
+- `website`: signature-experience, brainstorming, deep-research, reference-retrieval, browser-automation, design-directions, ui-ux-pro-max, animation-web, frontend, anti-ai-slop
 - `live_reference`: memoria-projeto, reference-retrieval, browser-automation, webapp-testing, deep-research, requirement-analyzer
 - `new_feature`: brainstorming, design-directions, ui-ux-pro-max, requirement-analyzer
 - `research`: deep-research, design-directions, ui-ux-pro-max, tradeoff-analyzer
