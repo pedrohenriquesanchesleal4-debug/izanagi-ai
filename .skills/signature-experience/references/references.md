@@ -357,6 +357,7 @@ Formato de cada receita: **Efeito** · **Quando usar** · **Técnica** · **Par�
 - Parâmetros: assets da mesma sessão de direção de arte (mesma câmera, luz e fundo; ver "Pipeline de assets"); a rotação da mesa é `360 / N` graus por passo, com a imagem da variante seguinte trocada no meio do giro; região `aria-live="polite"` anuncia o nome da variante. Centralize a palavra gigante com `position:absolute; inset:0; display:grid; place-items:center`, nunca com `translate: -50% -50%`: o GSAP absorve esse translate ao animar `yPercent` e a palavra termina meia altura abaixo (visto em render).
 - Fallback: grade das variantes, cada uma com sua cor, sem troca animada.
 - Prova: 3 quadros, variante 1, meio da troca, variante 2 (fundo, palavra e produto diferentes).
+- Lições do render (landing de demonstração "Forno 485", dez/2026): (1) foto de banco quase nunca tem o produto no centro: com `object-fit: cover` o prato mostra a pedra ou a toalha ao lado. Meça na foto original o diâmetro do produto (`d`, fração da largura), o centro (`cx`, `cy`) e a proporção (`a`) e posicione a imagem pelo produto: `width = 100/d %`, `left = 50 - cx*width %`, `top = 50 - cy*width/a %`, dentro de um prato com `overflow: hidden`; (2) a palavra gigante muda de tamanho entre variantes ("BIANCA" e "MARGHERITA"): ajuste a fonte pela largura real do texto (`Range.getBoundingClientRect`) para ocupar 92% da seção, com teto de 42% da altura da tela; (3) bloqueie cliques durante a timeline (`busy`) para a troca não embaralhar estado; (4) título em caixa alta com acento ("TRÊS") em altura de linha abaixo de 1 bate na linha de cima: use 1,0 quando houver acento.
 
 ```js
 // E17 núcleo: um estado, uma timeline
@@ -494,6 +495,19 @@ Conteúdo: <textos reais> · Mídia: <fotos/modelo 3D disponíveis>
 Paleta e tipografia: <do DESIGN.md> · Restrições: <performance, mobile, acessibilidade>
 Prova exigida: <quadros conforme a receita>
 ```
+
+# Em React e Next.js (mesmas receitas, outra montagem)
+
+As receitas acima estão em HTML e JS puro porque são a especificação. Em React ou Next.js o resultado visual é o mesmo; o ganho é componente reaproveitável e build otimizado. O risco é portar errado. Regras:
+
+- **GSAP com `@gsap/react`:** toda timeline e ScrollTrigger dentro de `useGSAP(() => { ... }, { scope: ref })`. Ele desfaz tudo ao desmontar; sem isso, trocar de página deixa ScrollTrigger vivo e a página seguinte pula. Handlers de clique (troca da E17) passam por `contextSafe`. `gsap.registerPlugin(ScrollTrigger, useGSAP)` uma vez, no módulo.
+- **Movimento reduzido:** `gsap.matchMedia()` dentro do `useGSAP` com `(prefers-reduced-motion: no-preference)`; fora dele, o estado final.
+- **Lenis:** `ReactLenis root` de `lenis/react` no layout, ligado ao ticker do GSAP (`autoRaf: false` e `lenis.raf` no `gsap.ticker`).
+- **Estado no React, não no DOM:** a E17 guarda a variante em `useState`; nome, preço, cor (variável CSS no `style`) e imagem saem do estado. A timeline só anima a saída e a entrada; nunca escreva `textContent` à mão.
+- **Server e client:** `'use client'` só nas ilhas que mexem (herói animado, cardápio, cursor da E18); texto, seções e rodapé ficam como Server Components. Three.js (E1, E19, E20) com `@react-three/fiber` em `dynamic(() => import(...), { ssr: false })` e poster estático no lugar.
+- **Dado vivo sem erro de hidratação (P7):** o servidor renderiza o horário fixo; o "aberto agora" é calculado em `useEffect` depois de montar.
+- **Imagem e fonte:** `next/image` com `priority` só no herói e `sizes` correto (domínio do banco em `images.remotePatterns`); fontes por `next/font` para não deslocar o layout. O enquadramento da E17 (`width`, `left`, `top` pelo produto) continua igual, no `style` da imagem.
+- **Prova:** a mesma do Passo 5, rodando `next build && next start` (não só o modo dev, que tem StrictMode montando efeitos duas vezes).
 
 # Pipeline de assets com IA (quando não há foto do cliente)
 

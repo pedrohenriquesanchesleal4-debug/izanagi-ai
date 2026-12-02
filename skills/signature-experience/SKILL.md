@@ -17,7 +17,7 @@ capabilities:
 
 Site correto não é lembrado. Fugir dos sinais de IA (`anti-ai-slop`) só tira o que denuncia; esta skill coloca o que marca. O que separa um site premiado de um site "bonito de IA" não é paleta: é **um conceito**, **um momento** e **o acabamento de uma equipe de produção**.
 
-**Skill padrão de todo site.** Em landing, site institucional, portfólio ou lançamento, ela é lida antes de qualquer outra skill de design (o runtime a coloca primeiro). Só troque a direção quando o usuário pedir outra coisa ("simples", "sem animação", "no estilo de X"); nesse caso siga o pedido e mantenha só o Passo 5.
+**Skill padrão de todo site.** Em landing, site institucional, portfólio ou lançamento, ela é lida antes de qualquer outra skill de design (o runtime a coloca primeiro). Só troque a direção quando o usuário disser o estilo que quer ("estilo brutalista", "no estilo de X", "parecido com Y", "inspirado em Z", "usando meu design system") ou pedir "simples" ou "sem animação"; nesse caso siga o pedido e mantenha só o Passo 5 (prova por screenshot).
 
 ## Quando usar
 
@@ -52,7 +52,7 @@ Uma interação, de preferência na primeira dobra, que realiza o conceito. Para
 | Física leve | produto lúdico, finanças | Matter.js ou mola simples; objetos caem e se acomodam |
 | View Transitions | navegação entre páginas/estados | `document.startViewTransition` com nomes compartilhados |
 
-Bibliotecas: GSAP (ScrollTrigger, SplitText; gratuito), Lenis (scroll suave), OGL/Three.js (WebGL), Motion One. Componentes de partida: 21st.dev, React Bits (sempre adaptados ao conceito).
+Bibliotecas: GSAP (ScrollTrigger, SplitText; gratuito), Lenis (scroll suave), OGL/Three.js (WebGL), Motion One. Componentes de partida: 21st.dev, React Bits (sempre adaptados ao conceito). **Em React ou Next.js:** mesmas receitas, montadas com `useGSAP`, estado no React e ilhas `use client` (seção "Em React e Next.js" de `references.md`).
 
 ## Direção pronta para landing de conversão: Premium Noir & Gold
 
