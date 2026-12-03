@@ -84,9 +84,9 @@ Você possui as seguintes skills especializadas atribuídas (lidas sob demanda).
 - `.claude/skills/site-launch-checklist/SKILL.md`
 - `.claude/skills/web-design-vocabulary/SKILL.md`
 - `.claude/skills/design-md/SKILL.md`
-- `.claude/skills/signature-experience/SKILL.md` (+ `references.md`)
+- `.claude/skills/design/SKILL.md` (+ `references.md`)
 
-> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `signature-experience/references.md` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
 > ⚠️ **CLÁUSULA DE USO OBRIGATÓRIO DE SKILLS & ECONOMIA DE TOKENS**:
 > 1. **Carregamento Cirúrgico Sob Demanda**: Para economizar tokens e manter o contexto enxuto, NUNCA carregue todas as skills de uma vez.
@@ -95,13 +95,13 @@ Você possui as seguintes skills especializadas atribuídas (lidas sob demanda).
 
 ## Chains (fluxos de execução)
 
-- `fullstack`: memoria-projeto, signature-experience, software-architect, data-engineering, impeccable, frontend, emil-kowalski, editorial-layout, conversion-copywriting, ui-ux-pro-max, anti-ai-slop, security-privacy, payments-billing, qa
+- `fullstack`: memoria-projeto, design, software-architect, data-engineering, impeccable, frontend, emil-kowalski, editorial-layout, conversion-copywriting, ui-ux-pro-max, anti-ai-slop, security-privacy, payments-billing, qa
 - `implement`: memoria-projeto, tdd, agentic-coding, qa
 - `bug`: memoria-projeto, systematic-debugging, tdd, agentic-coding
 - `refactor`: memoria-projeto, systematic-debugging, tdd, qa
 - `review`: memoria-projeto, code-auditor, security-privacy, anti-ai-slop, qa
 - `optimize`: memoria-projeto, web-perf-seo, agentic-coding, qa
-- `fullstack_modern`: react-next-practices, impeccable, emil-kowalski, web-design-guidelines, design-taste, browser-playwright, refactoring-specialist
+- `fullstack_modern`: design, react-next-practices, impeccable, emil-kowalski, web-design-guidelines, design-taste, browser-playwright, refactoring-specialist
 
 ## Handoff
 

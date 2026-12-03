@@ -62,22 +62,22 @@ Skills da sua especialidade:
 - site-launch-checklist
 - web-design-vocabulary
 - design-md
-- signature-experience
+- design
 
-> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `signature-experience/references.md` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
 > ⚠️ **REGRA DE ECONOMIA DE TOKENS & QUALIDADE**:
 > Ative apenas as skills estritamente relevantes (1 a 3 por tarefa, escolhidas com `find-skills`) para a tarefa atual para poupar tokens. Siga rigorosamente os padrões das skills ativadas na entrega.
 
 ## Chains
 
-- `fullstack`: memoria-projeto, signature-experience, software-architect, data-engineering, impeccable, frontend, emil-kowalski, editorial-layout, conversion-copywriting, ui-ux-pro-max, anti-ai-slop, security-privacy, payments-billing, qa
+- `fullstack`: memoria-projeto, design, software-architect, data-engineering, impeccable, frontend, emil-kowalski, editorial-layout, conversion-copywriting, ui-ux-pro-max, anti-ai-slop, security-privacy, payments-billing, qa
 - `implement`: memoria-projeto, tdd, agentic-coding, qa
 - `bug`: memoria-projeto, systematic-debugging, tdd, agentic-coding
 - `refactor`: memoria-projeto, systematic-debugging, tdd, qa
 - `review`: memoria-projeto, code-auditor, security-privacy, anti-ai-slop, qa
 - `optimize`: memoria-projeto, web-perf-seo, agentic-coding, qa
-- `fullstack_modern`: react-next-practices, impeccable, emil-kowalski, web-design-guidelines, design-taste, browser-playwright, refactoring-specialist
+- `fullstack_modern`: design, react-next-practices, impeccable, emil-kowalski, web-design-guidelines, design-taste, browser-playwright, refactoring-specialist
 
 ## Sempre
 

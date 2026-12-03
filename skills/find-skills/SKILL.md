@@ -36,11 +36,11 @@ O catálogo tem mais de 100 skills. Ler todas custa caro e não ajuda; não ler 
 |---|---|---|
 | Feature / bugfix de código | `agentic-coding` ou `tdd` | `self-critique` |
 | Bug difícil ou reincidente | `systematic-debugging` | `tdd` (teste de regressão) |
-| Landing, site, portfólio, lançamento | `signature-experience` (conceito + momento de assinatura) | `anti-ai-slop` (scanner Geração 1 e 2), `site-launch-checklist` |
-| UI de produto, dashboard, app | `impeccable` ou `design-taste` | `anti-ai-slop` |
+| Landing, site, portfólio, lançamento | `design` (modo marketing: conceito + momento de assinatura) | `anti-ai-slop` (scanner Geração 1 e 2), `site-launch-checklist` |
+| UI de produto, dashboard, app, componente | `design` (modo produto: ofício de interface), com `impeccable` ou `design-taste` | `anti-ai-slop` |
 | Design system / marca de referência | `design-md` | `anti-ai-slop` |
 | Pedido visual vago, efeito de scroll, hero | `web-design-vocabulary` | `animation-web` |
-| Motion, animação | `emil-kowalski` ou `motion-design` | `web-perf-seo` |
+| Motion, animação de UI | `design` (ofício de interface), `motion-design` para peça de scroll | `web-perf-seo` |
 | Arquitetura / decisão estrutural | `software-architect` | `tradeoff-analyzer` |
 | Plano antes de codar | `grilling` | `plan-cold-review` |
 | Segurança / app feito com IA | `security-swarm-audit` | `defense-in-depth` |

@@ -24,8 +24,8 @@ test('setupGlobal: deixa Claude, Antigravity, OpenCode e Codex prontos no escopo
     });
 
     // Catálogo único
-    assert.ok(fs.existsSync(path.join(home, '.izanagi', 'skills', 'signature-experience', 'SKILL.md')));
-    assert.ok(fs.existsSync(path.join(home, '.izanagi', 'skills', 'signature-experience', 'references.md')));
+    assert.ok(fs.existsSync(path.join(home, '.izanagi', 'skills', 'design', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(home, '.izanagi', 'skills', 'design', 'references.md')));
 
     // Claude Code
     const settings = JSON.parse(fs.readFileSync(path.join(home, '.claude', 'settings.json'), 'utf-8'));
@@ -41,7 +41,7 @@ test('setupGlobal: deixa Claude, Antigravity, OpenCode e Codex prontos no escopo
     // Antigravity (sem binário: cópia + config.json)
     const plugin = path.join(home, '.gemini', 'config', 'plugins', 'izanagi');
     assert.ok(fs.existsSync(path.join(plugin, 'agents', 'orchestrator.md')));
-    assert.ok(fs.existsSync(path.join(plugin, 'library', 'signature-experience', 'references.md')));
+    assert.ok(fs.existsSync(path.join(plugin, 'library', 'design', 'references.md')));
     const gcfg = JSON.parse(fs.readFileSync(path.join(home, '.gemini', 'config', 'config.json'), 'utf-8'));
     assert.equal(gcfg.plugins.izanagi.enabled, true);
 

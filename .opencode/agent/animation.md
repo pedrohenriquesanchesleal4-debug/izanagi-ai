@@ -70,9 +70,9 @@ Você possui as seguintes skills especializadas atribuídas à sua função:
 - emil-kowalski
 - site-launch-checklist
 - web-design-vocabulary
-- signature-experience
+- design
 
-> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `signature-experience/references.md` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
 > ⚠️ **CLÁUSULA DE USO OBRIGATÓRIO DE SKILLS & ECONOMIA DE TOKENS**:
 > 1. **NUNCA carregue todas as skills de uma vez**: carregar o catálogo inteiro simultaneamente estoura o orçamento de tokens e polui o contexto.
@@ -82,10 +82,10 @@ Você possui as seguintes skills especializadas atribuídas à sua função:
 ## Chains (Fluxos de Execução)
 
 - `scrollytelling`: memoria-projeto, reference-retrieval, animation-web, motion-design, browser-automation, webapp-testing, anti-ai-slop, memoria-projeto
-- `webgl_scene`: memoria-projeto, signature-experience, webgl-3d, anti-ai-slop, memoria-projeto
-- `motion_signature`: memoria-projeto, signature-experience, emil-kowalski, impeccable, motion-design, anti-ai-slop, memoria-projeto
+- `webgl_scene`: memoria-projeto, design, webgl-3d, anti-ai-slop, memoria-projeto
+- `motion_signature`: memoria-projeto, design, emil-kowalski, impeccable, motion-design, anti-ai-slop, memoria-projeto
 - `preloader`: memoria-projeto, animation-web, motion-design, memoria-projeto
-- `motion_ui`: impeccable, emil-kowalski, design-taste, web-design-guidelines, refero-styles
+- `motion_ui`: design, impeccable, emil-kowalski, design-taste, web-design-guidelines, refero-styles
 - `video_generation`: remotion-video
 
 > Fonte: `agents/animation-agent.json` · Gerado pelo Izanagi AI (`izanagi export --cli opencode`)

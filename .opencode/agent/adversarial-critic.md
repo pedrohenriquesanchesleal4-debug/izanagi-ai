@@ -71,10 +71,11 @@ Você possui as seguintes skills especializadas atribuídas à sua função:
 - reverse-engineering
 - impeccable
 - emil-kowalski
+- design
 - plan-cold-review
 - security-swarm-audit
 
-> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `signature-experience/references.md` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
 > ⚠️ **CLÁUSULA DE USO OBRIGATÓRIO DE SKILLS & ECONOMIA DE TOKENS**:
 > 1. **NUNCA carregue todas as skills de uma vez**: carregar o catálogo inteiro simultaneamente estoura o orçamento de tokens e polui o contexto.
@@ -84,7 +85,7 @@ Você possui as seguintes skills especializadas atribuídas à sua função:
 ## Chains (Fluxos de Execução)
 
 - `critique_code`: memoria-projeto, code-auditor, security-privacy, anti-ai-slop, qa, adversarial-critique
-- `critique_ui`: memoria-projeto, anti-ai-slop, ux-reviewer, accessibility-reviewer, qa, memoria-projeto
+- `critique_ui`: memoria-projeto, design, anti-ai-slop, ux-reviewer, accessibility-reviewer, qa, memoria-projeto
 - `critique_architecture`: memoria-projeto, architecture-patterns, code-auditor, qa, memoria-projeto
 
 > Fonte: `agents/adversarial-critic-agent.json` · Gerado pelo Izanagi AI (`izanagi export --cli opencode`)

@@ -324,11 +324,17 @@
     "prospeccao": "skills/lead-finder/SKILL",
     "achar-clientes": "skills/lead-finder/SKILL",
     "leads": "skills/lead-finder/SKILL",
-    "signature-experience": "skills/signature-experience/SKILL",
-    "site-extraordinario": "skills/signature-experience/SKILL",
-    "awwwards": "skills/signature-experience/SKILL",
-    "momento-de-assinatura": "skills/signature-experience/SKILL",
-    "creative-direction": "skills/signature-experience/SKILL"
+    "design": "skills/design/SKILL",
+    "signature-experience": "skills/design/SKILL",
+    "site-extraordinario": "skills/design/SKILL",
+    "awwwards": "skills/design/SKILL",
+    "momento-de-assinatura": "skills/design/SKILL",
+    "creative-direction": "skills/design/SKILL",
+    "ui-craft": "skills/design/SKILL",
+    "design-engineering": "skills/design/SKILL",
+    "break-ui": "skills/design/SKILL",
+    "layout-shift": "skills/design/SKILL",
+    "learn-taste": "skills/design/SKILL"
   },
   "compositions": {
     "web_cinematic": {

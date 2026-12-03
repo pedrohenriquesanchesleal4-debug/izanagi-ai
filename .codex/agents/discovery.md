@@ -53,9 +53,9 @@ Skills da sua especialidade:
 - design-md
 - web-design-vocabulary
 - lead-finder
-- signature-experience
+- design
 
-> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `signature-experience/references.md` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
 > ⚠️ **REGRA DE ECONOMIA DE TOKENS & QUALIDADE**:
 > Ative apenas as skills estritamente relevantes (1 a 3 por tarefa, escolhidas com `find-skills`) para a tarefa atual para poupar tokens. Siga rigorosamente os padrões das skills ativadas na entrega.
@@ -63,11 +63,11 @@ Skills da sua especialidade:
 ## Chains
 
 - `new_project`: brainstorming, deep-research, design-directions, ui-ux-pro-max, requirement-analyzer, frontend
-- `website`: signature-experience, brainstorming, deep-research, reference-retrieval, browser-automation, design-directions, ui-ux-pro-max, animation-web, frontend, anti-ai-slop
+- `website`: design, brainstorming, deep-research, reference-retrieval, browser-automation, design-directions, ui-ux-pro-max, animation-web, frontend, anti-ai-slop
 - `live_reference`: memoria-projeto, reference-retrieval, browser-automation, webapp-testing, deep-research, requirement-analyzer
 - `new_feature`: brainstorming, design-directions, ui-ux-pro-max, requirement-analyzer
 - `research`: deep-research, design-directions, ui-ux-pro-max, tradeoff-analyzer
-- `app_ui`: brainstorming, design-directions, ui-ux-pro-max, frontend, motion-design
+- `app_ui`: design, brainstorming, design-directions, ui-ux-pro-max, frontend, motion-design
 - `prompt_rich`: brainstorming, requirement-analyzer, design-directions, ui-ux-pro-max, software-architect
 - `webgl_3d`: brainstorming, deep-research, design-directions, webgl-3d, animation-web, motion-design
 - `blueprint`: software-architect, data-engineering, risk-analyzer, tradeoff-analyzer

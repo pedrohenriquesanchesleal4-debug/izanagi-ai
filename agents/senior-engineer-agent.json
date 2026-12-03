@@ -46,12 +46,12 @@
     "site-launch-checklist",
     "web-design-vocabulary",
     "design-md",
-    "signature-experience"
+    "design"
   ],
   "chains": {
     "fullstack": [
       "memoria-projeto",
-      "signature-experience",
+      "design",
       "software-architect",
       "data-engineering",
       "impeccable",
@@ -97,6 +97,7 @@
       "qa"
     ],
     "fullstack_modern": [
+      "design",
       "react-next-practices",
       "impeccable",
       "emil-kowalski",

@@ -66,9 +66,9 @@ Você possui as seguintes skills especializadas atribuídas à sua função:
 - impeccable
 - emil-kowalski
 - design-md
-- signature-experience
+- design
 
-> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `signature-experience/references.md` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
 > ⚠️ **CLÁUSULA DE USO OBRIGATÓRIO DE SKILLS & ECONOMIA DE TOKENS**:
 > 1. **NUNCA carregue todas as skills de uma vez**: carregar o catálogo inteiro simultaneamente estoura o orçamento de tokens e polui o contexto.
@@ -80,6 +80,6 @@ Você possui as seguintes skills especializadas atribuídas à sua função:
 - `form_wizard`: memoria-projeto, requirement-analyzer, web-forms, accessibility-reviewer, qa, memoria-projeto
 - `form_audit`: memoria-projeto, accessibility-reviewer, ux-reviewer, web-forms, memoria-projeto
 - `form_implement`: memoria-projeto, web-forms, accessibility-reviewer, qa, memoria-projeto
-- `form_flow`: impeccable, emil-kowalski, web-design-guidelines, i18n-l10n, react-next-practices
+- `form_flow`: design, impeccable, emil-kowalski, web-design-guidelines, i18n-l10n, react-next-practices
 
 > Fonte: `agents/form-engineer-agent.json` · Gerado pelo Izanagi AI (`izanagi export --cli opencode`)

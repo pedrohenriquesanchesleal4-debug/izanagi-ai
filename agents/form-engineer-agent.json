@@ -22,7 +22,7 @@
     "impeccable",
     "emil-kowalski",
     "design-md",
-    "signature-experience"
+    "design"
   ],
   "chains": {
     "form_wizard": [
@@ -48,6 +48,7 @@
       "memoria-projeto"
     ],
     "form_flow": [
+      "design",
       "impeccable",
       "emil-kowalski",
       "web-design-guidelines",

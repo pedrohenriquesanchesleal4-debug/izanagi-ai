@@ -693,7 +693,7 @@ export function auditVisualQuality(
       tells.push({
         rule: 'ai-tasteful-default-cluster',
         severity: 'high',
-        message: `Visual de "bom gosto padrão" de IA (${hits.length} sinais juntos: ${hits.join(', ')}). Troque o conceito, não a cor: skill signature-experience.`,
+        message: `Visual de "bom gosto padrão" de IA (${hits.length} sinais juntos: ${hits.join(', ')}). Troque o conceito, não a cor: skill design.`,
         match: hits.join(', '),
       });
     }

@@ -59,9 +59,9 @@ Você possui as seguintes skills especializadas atribuídas (lidas sob demanda).
 - `.claude/skills/emil-kowalski/SKILL.md` (+ `references.md`)
 - `.claude/skills/site-launch-checklist/SKILL.md`
 - `.claude/skills/web-design-vocabulary/SKILL.md`
-- `.claude/skills/signature-experience/SKILL.md` (+ `references.md`)
+- `.claude/skills/design/SKILL.md` (+ `references.md`)
 
-> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `signature-experience/references.md` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
 > ⚠️ **CLÁUSULA DE USO OBRIGATÓRIO DE SKILLS & ECONOMIA DE TOKENS**:
 > 1. **Carregamento Cirúrgico Sob Demanda**: Para economizar tokens e manter o contexto enxuto, NUNCA carregue todas as skills de uma vez.
@@ -71,10 +71,10 @@ Você possui as seguintes skills especializadas atribuídas (lidas sob demanda).
 ## Chains (fluxos de execução)
 
 - `scrollytelling`: memoria-projeto, reference-retrieval, animation-web, motion-design, browser-automation, webapp-testing, anti-ai-slop, memoria-projeto
-- `webgl_scene`: memoria-projeto, signature-experience, webgl-3d, anti-ai-slop, memoria-projeto
-- `motion_signature`: memoria-projeto, signature-experience, emil-kowalski, impeccable, motion-design, anti-ai-slop, memoria-projeto
+- `webgl_scene`: memoria-projeto, design, webgl-3d, anti-ai-slop, memoria-projeto
+- `motion_signature`: memoria-projeto, design, emil-kowalski, impeccable, motion-design, anti-ai-slop, memoria-projeto
 - `preloader`: memoria-projeto, animation-web, motion-design, memoria-projeto
-- `motion_ui`: impeccable, emil-kowalski, design-taste, web-design-guidelines, refero-styles
+- `motion_ui`: design, impeccable, emil-kowalski, design-taste, web-design-guidelines, refero-styles
 - `video_generation`: remotion-video
 
 ## Handoff

@@ -88,6 +88,6 @@ Referências técnicas que orientam suas decisões: "Continuous Discovery Habits
 - `design-md`
 - `web-design-vocabulary`
 - `lead-finder`
-- `signature-experience`
+- `design`
 
 > Fonte: `agents/discovery-agent.json` · Gerado pelo Izanagi AI: `izanagi export --cli antigravity`

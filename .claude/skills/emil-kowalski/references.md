@@ -1,19 +1,23 @@
-# Referências Canônicas — Emil Kowalski Skills (Agents with Taste)
+# Referências Canônicas: Emil Kowalski
 
-## Fontes Oficiais
+> Adaptado de emilkowalski/skills (MIT, (c) 2026 Emil Kowalski). Ver `THIRD_PARTY_NOTICES.md`.
 
-- **Emil Kowalski — Agents with Taste**: `https://emilkowal.ski/ui/agents-with-taste`
-- **Emil Kowalski — AI Skills for Design Engineers**: `https://emilkowal.ski/skill`
-- **Repositório `emilkowalski/skills`**: `https://github.com/emilkowalski/skills` (`emil-design-eng`, `animate`, `animate-expo`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-vocabulary`, `apple-design`, `pick-ui-library`)
+## Fontes oficiais
 
-## Tabela de Curvas Cubic-Bezier e Springs Recomendadas
+- **Agents with Taste:** `https://emilkowal.ski/ui/agents-with-taste`
+- **AI Skills for Design Engineers:** `https://emilkowal.ski/skill`
+- **Repositório `emilkowalski/skills`:** `https://github.com/emilkowalski/skills` (o ofício de interface, a coreografia, os gestos, a estabilidade de layout, o mobile nativo e o aprendizado de gosto foram fundidos na skill `design`)
 
-| Uso | Curva / Spring | Duração Ideal |
-|---|---|---|
-| **Popover / Dropdown Entrance** | `cubic-bezier(0.16, 1, 0.3, 1)` | `150ms – 180ms` |
-| **Modal / Drawer Entrance** | `cubic-bezier(0.22, 1, 0.36, 1)` | `200ms – 240ms` |
-| **Element Exit (Fechamento)** | `cubic-bezier(0.4, 0, 1, 1)` | `120ms – 150ms` |
-| **Shared Layout / Tab Pill** | `spring({ duration: 0.4, bounce: 0.15 })` | `~350ms` |
-| **Button Active Press** | `ease-out` (`scale(0.97)`) | `100ms – 140ms` |
+## Valores canônicos
+
+As tabelas de curva, duração, mola e frequência vivem em um lugar só: `design/SKILL.md` (seção "Ofício de interface") e `design/references.md` (parte B). Resumo para localizar:
+
+| Uso | Onde |
+|---|---|
+| Curvas `--ease-out`, `--ease-in-out`, `--ease-drawer` | `design/SKILL.md`, Curvas |
+| Duração por componente | `design/SKILL.md`, Duração por componente |
+| Mola `{ duration: 0.5, bounce: 0.2 }` | `design/references.md`, Mola |
+| Sheet iOS `cubic-bezier(0.32, 0.72, 0, 1)` em 500ms | `design/references.md`, Gestos |
+| Press de botão `scale(0.97)` | `design/SKILL.md`, Regras físicas |
 
 > Gerado pelo Izanagi AI: cópia fiel de `skills/emil-kowalski/references.md` (fonte da verdade).

@@ -70,6 +70,7 @@ Referências técnicas que orientam suas decisões: OWASP Top 10 (e OWASP Top 10
 - `reverse-engineering`
 - `impeccable`
 - `emil-kowalski`
+- `design`
 - `plan-cold-review`
 - `security-swarm-audit`
 

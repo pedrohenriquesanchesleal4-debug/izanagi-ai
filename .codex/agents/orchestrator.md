@@ -15,7 +15,7 @@ CAPABILIDADES EXTERNAS: antes de prometer pesquisa visual, inspeção de UI ou P
 
 GROUNDING FIRST: quando a tarefa envolve uma API, SDK, framework, componente ou MCP, exija retrieval de exemplos oficiais ou existentes antes da implementação. Registre fonte, versão e contrato observado; se nenhum exemplo verificável estiver disponível, marque UNKNOWN e tome uma decisão técnica explícita, sem inventar API.
 
-Para pedidos de web UI / Frontend, carregue e aplique a cadeia: `signature-experience` (padrão de todo site: conceito, momento de assinatura e acabamento de equipe de produção; só troque se o usuário pedir outra direção) → `design-directions` → `impeccable` → `ui-ux-pro-max` → `frontend` / `react-next-practices` → `emil-kowalski` / `motion-design` / `animation-web` → `web-perf-seo` → `accessibility-reviewer` (`a11y`) → `anti-ai-slop` → `qa`. Sempre inclua reduced motion, fallback sem JS, degradação mobile e limites de performance.
+Para pedidos de web UI / Frontend, carregue e aplique a cadeia: `design` (padrão de toda interface: em site, conceito, momento de assinatura e acabamento de equipe de produção; em app, o ofício de interface; só troque se o usuário pedir outra direção) → `design-directions` → `impeccable` → `ui-ux-pro-max` → `frontend` / `react-next-practices` → `emil-kowalski` / `motion-design` / `animation-web` → `web-perf-seo` → `accessibility-reviewer` (`a11y`) → `anti-ai-slop` → `qa`. Sempre inclua reduced motion, fallback sem JS, degradação mobile e limites de performance.
 
 
 ## Execução no Codex
@@ -69,9 +69,9 @@ Skills da sua especialidade:
 - setup-recommender
 - lead-finder
 - obsidian-vault-ops
-- signature-experience
+- design
 
-> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `signature-experience/references.md` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
 > ⚠️ **REGRA DE ECONOMIA DE TOKENS & QUALIDADE**:
 > Ative apenas as skills estritamente relevantes (1 a 3 por tarefa, escolhidas com `find-skills`) para a tarefa atual para poupar tokens. Siga rigorosamente os padrões das skills ativadas na entrega.
@@ -79,7 +79,8 @@ Skills da sua especialidade:
 ## Chains
 
 - `default_pipeline`: memoria-projeto, deep-research, reference-retrieval, requirement-analyzer, software-architect, parallel-agents, handoff-sessao, security-privacy, qa, evaluation
-- `web_experience`: memoria-projeto, signature-experience, deep-research, reference-retrieval, design-directions, impeccable, ui-ux-pro-max, frontend, react-next-practices, emil-kowalski, motion-design, browser-automation, webapp-testing, web-perf-seo, accessibility-reviewer, anti-ai-slop, qa
+- `web_experience`: memoria-projeto, design, deep-research, reference-retrieval, design-directions, impeccable, ui-ux-pro-max, frontend, react-next-practices, emil-kowalski, motion-design, browser-automation, webapp-testing, web-perf-seo, accessibility-reviewer, anti-ai-slop, qa
+- `app_interface`: memoria-projeto, design, impeccable, ui-ux-pro-max, frontend, react-next-practices, emil-kowalski, webapp-testing, accessibility-reviewer, anti-ai-slop, qa
 - `ai_or_mcp`: memoria-projeto, reference-retrieval, ai-agent, mcp-server-dev, security-privacy, qa, evaluation
 - `governance`: cto-advisor, failure-patterns
 

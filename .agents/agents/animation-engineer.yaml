@@ -42,7 +42,7 @@ skills:
   - "emil-kowalski"
   - "site-launch-checklist"
   - "web-design-vocabulary"
-  - "signature-experience"
+  - "design"
 optionalSkills:
   - "editorial-layout"
   - "conversion-copywriting"
@@ -58,13 +58,13 @@ chains:
     - "memoria-projeto"
   webgl_scene:
     - "memoria-projeto"
-    - "signature-experience"
+    - "design"
     - "webgl-3d"
     - "anti-ai-slop"
     - "memoria-projeto"
   motion_signature:
     - "memoria-projeto"
-    - "signature-experience"
+    - "design"
     - "emil-kowalski"
     - "impeccable"
     - "motion-design"
@@ -76,6 +76,7 @@ chains:
     - "motion-design"
     - "memoria-projeto"
   motion_ui:
+    - "design"
     - "impeccable"
     - "emil-kowalski"
     - "design-taste"

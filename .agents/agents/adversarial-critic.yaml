@@ -47,6 +47,7 @@ skills:
   - "reverse-engineering"
   - "impeccable"
   - "emil-kowalski"
+  - "design"
   - "plan-cold-review"
   - "security-swarm-audit"
 optionalSkills:
@@ -64,6 +65,7 @@ chains:
     - "adversarial-critique"
   critique_ui:
     - "memoria-projeto"
+    - "design"
     - "anti-ai-slop"
     - "ux-reviewer"
     - "accessibility-reviewer"

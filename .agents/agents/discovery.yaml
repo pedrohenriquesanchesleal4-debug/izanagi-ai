@@ -58,7 +58,7 @@ skills:
   - "design-md"
   - "web-design-vocabulary"
   - "lead-finder"
-  - "signature-experience"
+  - "design"
 optionalSkills: []
 chains:
   new_project:
@@ -69,7 +69,7 @@ chains:
     - "requirement-analyzer"
     - "frontend"
   website:
-    - "signature-experience"
+    - "design"
     - "brainstorming"
     - "deep-research"
     - "reference-retrieval"
@@ -97,6 +97,7 @@ chains:
     - "ui-ux-pro-max"
     - "tradeoff-analyzer"
   app_ui:
+    - "design"
     - "brainstorming"
     - "design-directions"
     - "ui-ux-pro-max"

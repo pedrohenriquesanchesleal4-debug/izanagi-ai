@@ -107,7 +107,7 @@ const DOMAIN_SKILL_SYNONYMS: Record<string, string[]> = {
   'ux-reviewer': ['ui', 'ux', 'frontend', 'landing', 'page', 'site', 'web', 'interface', 'tela', 'fluxo', 'conversao', 'checkout', 'onboarding', 'usabilidade', 'nielsen'],
   'motion-design': ['ui', 'frontend', 'landing', 'page', 'site', 'animacao', 'animation', 'scroll', 'gsap', 'motion', 'transicao', 'interacao', 'cinematic'],
   'animation-web': ['ui', 'frontend', 'landing', 'page', 'site', 'animacao', 'animation', 'scroll', 'scrollytelling', 'parallax', 'canvas', 'cinematic'],
-  'signature-experience': ['landing', 'site', 'website', 'portfolio', 'institucional', 'lancamento', 'marca', 'brand', 'hero', 'awwwards', 'premium', 'memoravel', 'conceito', 'cinematic'],
+  design: ['landing', 'site', 'website', 'portfolio', 'institucional', 'lancamento', 'marca', 'brand', 'hero', 'awwwards', 'premium', 'memoravel', 'conceito', 'cinematic', 'interface', 'dashboard', 'componente', 'popover', 'modal', 'dropdown', 'toast', 'drawer', 'tooltip', 'hover', 'transicao', 'interacao', 'polir', 'craft', 'cls'],
   'webgl-3d': ['3d', 'webgl', 'three', 'threejs', 'r3f', 'shader', 'glsl', 'particulas', 'canvas'],
   'web-forms': ['form', 'formulario', 'input', 'checkout', 'cadastro', 'login', 'wizard', 'validacao', 'zod'],
   'conversion-copywriting': ['landing', 'page', 'site', 'copy', 'copywriting', 'headline', 'cta', 'conversao', 'vendas', 'pricing', 'onboarding'],
@@ -145,7 +145,22 @@ const DOMAIN_SKILL_SYNONYMS: Record<string, string[]> = {
  * ("sem animação", "simples", "wireframe", "no estilo de X"): aí volta a
  * disputar por relevância como qualquer outra.
  */
-export const SITE_DEFAULT_SKILL = 'signature-experience';
+export const SITE_DEFAULT_SKILL = 'design';
+
+/**
+ * Nomes antigos de skills que continuam valendo: o alias aponta para o nome
+ * novo, para agente, cadeia ou projeto que ainda cita o nome anterior seguir
+ * funcionando sem quebrar. `signature-experience` virou `design` (modo
+ * marketing da mesma skill, mais o ofício de interface para app).
+ */
+export const LEGACY_SKILL_ALIASES: Record<string, string> = {
+  'signature-experience': 'design',
+};
+
+function canonicalSkillAlias(name: string): string {
+  const trimmed = typeof name === 'string' ? name.trim() : name;
+  return LEGACY_SKILL_ALIASES[trimmed] ?? name;
+}
 
 const SITE_TASK_TOKENS = new Set([
   'landing', 'landingpage', 'site', 'sites', 'website', 'portfolio', 'portifolio',
@@ -266,6 +281,10 @@ export function selectRelevantSkillsWithProvenance(
   const seen = new Set<string>();
   const uniqueCandidates: string[] = [];
   const dropped: DroppedSkillEntry[] = [];
+
+  // Nome antigo vira o nome atual antes de qualquer decisão (dedupe incluído).
+  candidates = candidates.map(canonicalSkillAlias);
+  explicitSkills = explicitSkills.map(canonicalSkillAlias);
 
   // Site sem opt-out: a skill padrão entra no topo da lista quando o nó já
   // carrega skills visuais (nó de banco ou de segurança não ganha skill de design).

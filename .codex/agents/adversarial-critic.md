@@ -42,10 +42,11 @@ Skills da sua especialidade:
 - reverse-engineering
 - impeccable
 - emil-kowalski
+- design
 - plan-cold-review
 - security-swarm-audit
 
-> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `signature-experience/references.md` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
 > ⚠️ **REGRA DE ECONOMIA DE TOKENS & QUALIDADE**:
 > Ative apenas as skills estritamente relevantes (1 a 3 por tarefa, escolhidas com `find-skills`) para a tarefa atual para poupar tokens. Siga rigorosamente os padrões das skills ativadas na entrega.
@@ -53,7 +54,7 @@ Skills da sua especialidade:
 ## Chains
 
 - `critique_code`: memoria-projeto, code-auditor, security-privacy, anti-ai-slop, qa, adversarial-critique
-- `critique_ui`: memoria-projeto, anti-ai-slop, ux-reviewer, accessibility-reviewer, qa, memoria-projeto
+- `critique_ui`: memoria-projeto, design, anti-ai-slop, ux-reviewer, accessibility-reviewer, qa, memoria-projeto
 - `critique_architecture`: memoria-projeto, architecture-patterns, code-auditor, qa, memoria-projeto
 
 ## Sempre

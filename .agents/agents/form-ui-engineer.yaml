@@ -39,7 +39,7 @@ skills:
   - "impeccable"
   - "emil-kowalski"
   - "design-md"
-  - "signature-experience"
+  - "design"
 optionalSkills:
   - "requirement-analyzer"
   - "qa"
@@ -64,6 +64,7 @@ chains:
     - "qa"
     - "memoria-projeto"
   form_flow:
+    - "design"
     - "impeccable"
     - "emil-kowalski"
     - "web-design-guidelines"

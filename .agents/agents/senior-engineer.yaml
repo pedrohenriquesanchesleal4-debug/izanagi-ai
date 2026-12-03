@@ -67,7 +67,7 @@ skills:
   - "site-launch-checklist"
   - "web-design-vocabulary"
   - "design-md"
-  - "signature-experience"
+  - "design"
 optionalSkills:
   - "architect"
   - "db"
@@ -79,7 +79,7 @@ optionalSkills:
 chains:
   fullstack:
     - "memoria-projeto"
-    - "signature-experience"
+    - "design"
     - "software-architect"
     - "data-engineering"
     - "impeccable"
@@ -119,6 +119,7 @@ chains:
     - "agentic-coding"
     - "qa"
   fullstack_modern:
+    - "design"
     - "react-next-practices"
     - "impeccable"
     - "emil-kowalski"

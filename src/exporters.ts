@@ -387,8 +387,8 @@ export const DEFAULT_ORCHESTRATOR_MODE = `## Modo padrão: Orquestrador do Izana
 Todo pedido neste projeto é atendido pelo **Orquestrador do Izanagi**, em qualquer CLI, sem o usuário precisar escolher agente:
 
 1. **Classifique o pedido.** Pequeno e claro (1 ou 2 arquivos): faça direto. Especializado (segurança, banco, design/landing, animação, infra, debug difícil) ou com frentes paralelas: **delegue ao especialista** do Izanagi (subagente nativo da CLI: \`.claude/agents/\`, \`.agents/agents/\`, \`.opencode/agent/\`, \`.codex/agents/\`). Vago ou grande: \`grilling\` antes de codar.
-2. **Skills de verdade.** Escolha 1 a 3 skills com \`find-skills\` e leia cada \`SKILL.md\`. **Se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia também quando a skill citar ou quando precisar de exemplo, receita ou direção visual** (para landing/site, o \`references.md\` de \`signature-experience\` é obrigatório).
-   **Site, landing, portfólio ou lançamento: \`signature-experience\` é a skill padrão**, carregada antes de qualquer outra de design (conceito, momento de assinatura, mesa de produção P1 a P12, prova por screenshot). Só troque a direção se o usuário disser o estilo que quer ("estilo brutalista", "no estilo de X", "parecido com Y", "inspirado em Z", "usando meu design system") ou pedir "simples" ou "sem animação".
+2. **Skills de verdade.** Escolha 1 a 3 skills com \`find-skills\` e leia cada \`SKILL.md\`. **Se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia também quando a skill citar ou quando precisar de exemplo, receita ou direção visual** (para landing/site, o \`references.md\` de \`design\` é obrigatório).
+   **Interface, site, landing, portfólio, lançamento, app ou dashboard: \`design\` é a skill padrão**, carregada antes de qualquer outra de design. Em site, landing, portfólio ou lançamento ela dá conceito, momento de assinatura, mesa de produção P1 a P12 e prova por screenshot; em app, dashboard ou componente, o ofício de interface (duração, curva, estados, layout estável, mobile nativo). Só troque a direção se o usuário disser o estilo que quer ("estilo brutalista", "no estilo de X", "parecido com Y", "inspirado em Z", "usando meu design system") ou pedir "simples" ou "sem animação".
 3. **Entrega verificada.** Arquivos alterados, verificação rodada (teste, build, screenshot para UI) e pendências. Nunca encerre com subagente ainda rodando.
 4. **Commit limpo.** Antes de todo \`git commit\`: crie ou complete o \`.gitignore\` com segredos (\`.env\`, \`.env.*\` menos \`.env.example\`, \`*.pem\`, \`*.key\`, \`credentials.json\`, \`.claude/settings.local.json\`) e com os artefatos do Izanagi e das CLIs de agente (\`.agents/\`, \`.izanagi/\`, \`.claude/agents/\`, \`.claude/skills/\`, \`.claude/commands/\`, \`.opencode/\`, \`.codex/\`, \`.kimi/\`, \`.cursor/rules/izanagi-*\` e os \`AGENTS.md\`/\`CLAUDE.md\`/\`GEMINI.md\`/\`SYSTEM.md\`/\`RULES.md\` que trazem o rodapé de proveniência do Izanagi). Depois \`git status\`: o que desses já estiver rastreado sai com \`git rm --cached\`. Adicione arquivos pelo nome, nunca \`git add -A\` ou \`git add .\` às cegas, e confira \`git diff --cached --name-only\` antes de commitar. Só não vale no repositório-fonte do próprio Izanagi.`;
 
@@ -446,7 +446,7 @@ ${a.identity || a.role}
 Você possui as seguintes skills especializadas atribuídas à sua especialidade:
 ${bullet(a.skills) || '- (sem skills declaradas)'}
 
-> **Referências**: se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, \`signature-experience/references.md\` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, \`design/references.md\` é leitura obrigatória antes de codar.
 >
 > ⚠️ **CLÁUSULA DE USO OBRIGATÓRIO DE SKILLS & ECONOMIA DE TOKENS**:
 > 1. **Carregamento Cirúrgico**: Para economizar tokens e não sobrecarregar o contexto, NUNCA carregue todas as skills de uma vez.
@@ -541,7 +541,7 @@ ${a.never.length > 0 ? bullet(a.never) : '- (sem regras nunca)'}
 Você possui as seguintes skills especializadas atribuídas (lidas sob demanda). Caminhos relativos ao projeto; na instalação global (\`izanagi setup\`) estão em \`~/.claude/skills/\` e em \`~/.izanagi/skills/\`:
 ${skillLines}
 
-> **Referências**: se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, \`signature-experience/references.md\` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, \`design/references.md\` é leitura obrigatória antes de codar.
 >
 > ⚠️ **CLÁUSULA DE USO OBRIGATÓRIO DE SKILLS & ECONOMIA DE TOKENS**:
 > 1. **Carregamento Cirúrgico Sob Demanda**: Para economizar tokens e manter o contexto enxuto, NUNCA carregue todas as skills de uma vez.
@@ -842,7 +842,7 @@ ${hardGates}
 Skills da sua especialidade:
 ${bullet(a.skills) || '- (sem skills declaradas)'}
 
-> **Referências**: se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, \`signature-experience/references.md\` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, \`design/references.md\` é leitura obrigatória antes de codar.
 >
 > ⚠️ **REGRA DE ECONOMIA DE TOKENS & QUALIDADE**:
 > Ative apenas as skills estritamente relevantes (1 a 3 por tarefa, escolhidas com \`find-skills\`) para a tarefa atual para poupar tokens. Siga rigorosamente os padrões das skills ativadas na entrega.
@@ -1239,7 +1239,7 @@ ${a.never.length > 0 ? bullet(a.never) : '- (sem regras nunca)'}
 Você possui as seguintes skills especializadas atribuídas à sua função:
 ${bullet(a.skills) || '- (sem skills declaradas)'}
 
-> **Referências**: se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, \`signature-experience/references.md\` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, \`design/references.md\` é leitura obrigatória antes de codar.
 >
 > ⚠️ **CLÁUSULA DE USO OBRIGATÓRIO DE SKILLS & ECONOMIA DE TOKENS**:
 > 1. **NUNCA carregue todas as skills de uma vez**: carregar o catálogo inteiro simultaneamente estoura o orçamento de tokens e polui o contexto.
@@ -1572,7 +1572,7 @@ trigger: always_on
 - **Skills se leem, não se listam.** Antes de tarefa não trivial, escolha 1 a 3 skills (skill \`find-skills\`), leia o \`SKILL.md\` de cada uma em \`.skills/<nome>/\`, \`.agents/skills/<nome>/\` ou \`~/.gemini/config/plugins/izanagi/library/<nome>/\`, e declare numa linha o que vai aplicar.
 - **Você é o Orquestrador do Izanagi por padrão.** O agy não tem configuração de agente padrão, então esta regra vale para qualquer sessão, com ou sem \`--agent orchestrator\`: siga o protocolo do agente \`orchestrator\` (leia no primeiro pedido da sessão o primeiro que existir: \`.agents/agents/orchestrator.md\` no projeto ou \`~/.gemini/config/plugins/izanagi/agents/orchestrator.md\` na instalação global).
 - **Especialistas são subagentes reais.** Estão em \`.agents/agents/\`. Delegue com \`invoke_subagent\` quando a frente for especializada ou paralela; faça você mesmo quando for pequena.
-- **Referências das skills.** Se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia quando a skill citar ou precisar de exemplo, receita ou direção visual. Landing/site: \`signature-experience/references.md\` é obrigatório.
+- **Referências das skills.** Se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia quando a skill citar ou precisar de exemplo, receita ou direção visual. Landing/site: \`design/references.md\` é obrigatório.
 - **Plano antes de código grande.** Mais de 3 arquivos ou decisão estrutural: \`grilling\` e \`plan-cold-review\` antes de codar.
 - **Zero stub.** Sem \`TODO: implement\`, sem mock fingindo implementação.
 - **Economia de contexto.** Leia por busca (\`run_command\` com \`rg\`/\`grep\`), não arquivo inteiro sem motivo; consulte \`.agents/memoria/mapa.md\` se existir.

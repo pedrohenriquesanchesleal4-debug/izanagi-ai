@@ -16,6 +16,7 @@
     "reverse-engineering",
     "impeccable",
     "emil-kowalski",
+    "design",
     "plan-cold-review",
     "security-swarm-audit"
   ],
@@ -30,6 +31,7 @@
     ],
     "critique_ui": [
       "memoria-projeto",
+      "design",
       "anti-ai-slop",
       "ux-reviewer",
       "accessibility-reviewer",

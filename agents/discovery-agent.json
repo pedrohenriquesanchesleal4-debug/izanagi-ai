@@ -36,7 +36,7 @@
     "design-md",
     "web-design-vocabulary",
     "lead-finder",
-    "signature-experience"
+    "design"
   ],
   "chains": {
     "new_project": [
@@ -48,7 +48,7 @@
       "frontend"
     ],
     "website": [
-      "signature-experience",
+      "design",
       "brainstorming",
       "deep-research",
       "reference-retrieval",
@@ -80,6 +80,7 @@
       "tradeoff-analyzer"
     ],
     "app_ui": [
+      "design",
       "brainstorming",
       "design-directions",
       "ui-ux-pro-max",

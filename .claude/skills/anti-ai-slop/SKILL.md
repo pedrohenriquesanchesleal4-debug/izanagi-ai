@@ -15,7 +15,7 @@ Modelos são treinados em milhões de sites e devolvem a média estatística: In
 ## Catálogo de Tells (detectar e eliminar)
 
 ### Tipografia
-- [ ] Inter como fonte única (o tell #1). Fix: escolher a fonte pelo conceito do negócio (ver `signature-experience`). Não trocar Inter por outro par que também virou assinatura de IA (serif de alto contraste + mono, Space Grotesk + Instrument Serif, Fraunces em tudo).
+- [ ] Inter como fonte única (o tell #1). Fix: escolher a fonte pelo conceito do negócio (ver `design`). Não trocar Inter por outro par que também virou assinatura de IA (serif de alto contraste + mono, Space Grotesk + Instrument Serif, Fraunces em tudo).
 - [ ] Peso/tamanho uniforme em todos os títulos. Fix: hierarquia agressiva (display 96-160px vs body 16px).
 
 ### Cor
@@ -100,7 +100,7 @@ Antes do catálogo detalhado, conte quantos destes a tela tem. Nenhum é proibid
 
 ## Geração 2: o "bom gosto padrão" (o que a IA faz quando tenta não ser genérica)
 
-Fugir do roxo não basta. Em 2026 o novo template reconhecível é o estilo que modelos produzem quando querem parecer sofisticados. Passa no placar de cima e ainda grita "feito com IA". **Três ou mais destes juntos numa página sem foto real e sem movimento próprio = reprovar e refazer o conceito**, não polir. Os mesmos elementos (rótulos, numeração, linhas) usados com fotografia real e scroll narrativo podem ser decisão legítima: ver direção Premium Noir & Gold em `signature-experience`.
+Fugir do roxo não basta. Em 2026 o novo template reconhecível é o estilo que modelos produzem quando querem parecer sofisticados. Passa no placar de cima e ainda grita "feito com IA". **Três ou mais destes juntos numa página sem foto real e sem movimento próprio = reprovar e refazer o conceito**, não polir. Os mesmos elementos (rótulos, numeração, linhas) usados com fotografia real e scroll narrativo podem ser decisão legítima: ver direção Premium Noir & Gold em `design`.
 
 | # | Sinal (cluster "Claude look") | Como detectar |
 |---|---|---|
@@ -121,7 +121,7 @@ Cluster "Codex look" (mesma regra dos 3): painéis flutuando com sombra pesada, 
 
 Hábitos de movimento que também denunciam: fade-up igual em toda seção, número contando a partir de zero, título digitado letra a letra, brilho atrás do input, cards aparecendo um a um com a grade vazia na chegada.
 
-**Saída da Geração 2 não é trocar a cor.** É ter um conceito visual que só serve para aquele negócio e um momento de interação memorável: use a skill `signature-experience`.
+**Saída da Geração 2 não é trocar a cor.** É ter um conceito visual que só serve para aquele negócio e um momento de interação memorável: use a skill `design`.
 
 ### Scanner (colar no console do navegador ou rodar via Playwright `page.evaluate`)
 

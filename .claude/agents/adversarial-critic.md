@@ -60,10 +60,11 @@ Você possui as seguintes skills especializadas atribuídas (lidas sob demanda).
 - `.claude/skills/reverse-engineering/SKILL.md`
 - `.claude/skills/impeccable/SKILL.md` (+ `references.md`)
 - `.claude/skills/emil-kowalski/SKILL.md` (+ `references.md`)
+- `.claude/skills/design/SKILL.md` (+ `references.md`)
 - `.claude/skills/plan-cold-review/SKILL.md`
 - `.claude/skills/security-swarm-audit/SKILL.md`
 
-> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `signature-experience/references.md` é leitura obrigatória antes de codar.
+> **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
 > ⚠️ **CLÁUSULA DE USO OBRIGATÓRIO DE SKILLS & ECONOMIA DE TOKENS**:
 > 1. **Carregamento Cirúrgico Sob Demanda**: Para economizar tokens e manter o contexto enxuto, NUNCA carregue todas as skills de uma vez.
@@ -73,7 +74,7 @@ Você possui as seguintes skills especializadas atribuídas (lidas sob demanda).
 ## Chains (fluxos de execução)
 
 - `critique_code`: memoria-projeto, code-auditor, security-privacy, anti-ai-slop, qa, adversarial-critique
-- `critique_ui`: memoria-projeto, anti-ai-slop, ux-reviewer, accessibility-reviewer, qa, memoria-projeto
+- `critique_ui`: memoria-projeto, design, anti-ai-slop, ux-reviewer, accessibility-reviewer, qa, memoria-projeto
 - `critique_architecture`: memoria-projeto, architecture-patterns, code-auditor, qa, memoria-projeto
 
 ## Handoff
