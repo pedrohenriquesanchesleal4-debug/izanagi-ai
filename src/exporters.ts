@@ -85,23 +85,14 @@ export const CLAUDE_SAFE_BASH_ALLOW = [
  * então sem isto o agente não consegue abrir o navegador (visto em teste real: o orchestrator
  * não carregava a extensão e só um agente com tools `*` conseguia). Nome inexistente é ignorado
  * em silêncio, então é seguro mesmo sem a extensão instalada.
+ *
+ * Curinga `mcp__<servidor>__*` (formato documentado em code.claude.com/docs/en/sub-agents, campo
+ * `tools`) no lugar da lista nome a nome: a lista entra inteira na listagem de agentes de TODA
+ * sessão (~560 caracteres por agente, 22 agentes) e ainda envelhecia. Testado em 2026-12-04 com
+ * `claude -p --chrome`: o subagent recebeu as 20 ferramentas do servidor, inclusive
+ * get_page_text, resize_window e file_upload, que a lista fixa não tinha.
  */
-export const CLAUDE_CHROME_TOOLS = [
-  'ToolSearch',
-  'mcp__claude-in-chrome__tabs_context_mcp',
-  'mcp__claude-in-chrome__tabs_create_mcp',
-  'mcp__claude-in-chrome__tabs_close_mcp',
-  'mcp__claude-in-chrome__navigate',
-  'mcp__claude-in-chrome__computer',
-  'mcp__claude-in-chrome__read_page',
-  'mcp__claude-in-chrome__find',
-  'mcp__claude-in-chrome__form_input',
-  'mcp__claude-in-chrome__javascript_tool',
-  'mcp__claude-in-chrome__browser_batch',
-  'mcp__claude-in-chrome__read_console_messages',
-  'mcp__claude-in-chrome__read_network_requests',
-  'mcp__claude-in-chrome__gif_creator'
-];
+export const CLAUDE_CHROME_TOOLS = ['ToolSearch', 'mcp__claude-in-chrome__*'];
 
 /** Fallback de tools pra agentes sem entrada em CLAUDE_AGENT_TOOLS (ex.: gerados sob demanda). */
 export const CLAUDE_AGENT_TOOLS_DEFAULT = ['Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash'];

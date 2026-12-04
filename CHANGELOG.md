@@ -6,6 +6,17 @@
 
 ## [Unreleased]
 
+### Fixed (achados rodando o Izanagi num pedido real)
+- `izanagi run` com pedido que cita arquivo do projeto ("revisa src/Dropdown.css") liga leitura do repositório sozinho. Antes o executor rodava em `none`, respondia "não tenho acesso, cole o conteúdo" e o run saía PASS. `--agent-tools` e `IZANAGI_AGENT_CLI_TOOLS` continuam mandando; nunca sobe para `write` sozinho.
+- Contrato de artefato reprova recusa por falta de acesso (declara que não lê os arquivos E devolve o pedido), em vez de aceitar como resposta.
+- `rankSkills` deduplica aliases da mesma skill e desempata por cobertura do pedido: "revisa as animações" empatava `remotion-video`, `emil-kowalski` e `design` em 0.75 e o vídeo programático ganhava pela ordem do arquivo.
+
+### Changed (custo de contexto)
+- Subagentes do Claude pedem o servidor do Chrome por curinga (`mcp__claude-in-chrome__*`, formato documentado do campo `tools`) em vez de 13 nomes: a listagem de agentes de toda sessão caiu de ~9,2 mil para ~3,9 mil tokens somando global e projeto, e os agentes ganharam as ferramentas que a lista fixa não tinha (`get_page_text`, `resize_window`, `file_upload`).
+- `izanagi budget --context` lista os 8 itens mais pesados do contexto fixo.
+- Pacote do npm não leva mais `.claude/skills/*/data` (ninguém lê essa cópia: o export do consumidor gera a partir de `skills/`, o catálogo global a partir de `.skills/`): 3,76 para 3,57 MB.
+- CI roda o teste do `skill-migrator` e os dois `--check` de deriva (skills e agentes).
+
 ### Added (design: fluxos do Emil Kowalski)
 - `design` ganha a **Parte C, fluxos de trabalho** (`references.md`, C1 a C11), adaptada do restante de `emilkowalski/skills`: construir uma animação em sete decisões (C1), revisão estrita com dez padrões e decisão **Bloquear ou Aprovar** (C2), auditoria do app em 8 categorias com planos autocontidos em `plans/` para outro agente executar (C3), achar oportunidades com lista de recusados obrigatória (C4), remover animações com árvore de decisão e riscos de remoção (C5), protótipo com seletor de variantes de especificação literal (C6), movimento fluido da Apple com passagem de velocidade, projeção e borracha (C7), React Native e Expo com Reanimated, haptics e thread de UI (C8), diagnóstico de quadro perdido (C9), layout shift com vídeo antes e depois (C10) e vocabulário de movimento (C11). O `SKILL.md` tem o roteador "o pedido é um verbo? escolha o fluxo".
 - `skills/design/scripts/shifts.cjs`: o script de layout shift do Emil (Slow 4G, cache desligado, 390 e 1440px, contorno vermelho no vídeo, `compare` lado a lado). Skills agora podem ter `scripts/`: o `skill-migrator` copia byte a byte para `.skills/` (e apaga o que saiu da fonte), o export do Claude leva para `.claude/skills/<nome>/scripts/` com marcador de proveniência no comentário da linguagem, e o catálogo global e a biblioteca do Antigravity já recebem pela cópia da árvore.

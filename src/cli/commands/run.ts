@@ -26,6 +26,7 @@ import { LOCAL_MAX_CONCURRENCY } from '../../runtime/orchestration/concurrency.j
 import { DELIVER_NODE_ID, deliverableRelPath, validateOutputDir } from '../../runtime/orchestration/delivery.js';
 import { looksLikeProject } from '../../runtime/tools/project-survey.js';
 import { measureGroundedness } from '../../runtime/benchmarks/arena.js';
+import { extractPathReferences } from '../../runtime/verification/groundedness.js';
 import { buildNotification, exitCodeFor, notifyWebhook, validateWebhookUrl } from '../../runtime/notify/webhook.js';
 import { ARTIFACT_SCHEMAS } from '../../runtime/contracts/artifacts.js';
 import type { ArtifactKind, ArtifactSchema } from '../../runtime/types.js';
@@ -402,6 +403,24 @@ export function resolveChainForCategory(agent: any, category: string): string[] 
   return ['planner', 'reviewer', 'clean-code'];
 }
 
+/** Caminhos citados na tarefa que existem como arquivo no projeto. */
+export function citedProjectFiles(task: string, cwd: string): string[] {
+  return extractPathReferences(task).filter((p) => {
+    try { return fs.statSync(path.join(cwd, p)).isFile(); } catch { return false; }
+  });
+}
+
+/**
+ * Política de tools do executor quando o usuário não escolheu nenhuma.
+ * Tarefa que cita arquivo existente do projeto precisa ler esse arquivo: devolve
+ * `read`. Escolha explícita no ambiente (`IZANAGI_AGENT_CLI_TOOLS`) sempre vence,
+ * inclusive `none`. Nunca sobe para `write` sozinho.
+ */
+export function inferAgentToolsForTask(task: string, cwd: string, env: NodeJS.ProcessEnv): 'read' | undefined {
+  if ((env.IZANAGI_AGENT_CLI_TOOLS ?? '').trim() !== '') return undefined;
+  return citedProjectFiles(task, cwd).length > 0 ? 'read' : undefined;
+}
+
 /**
  * Compacta conteúdo de documento NÃO-skill (references curadas, SYSTEM.md,
  * RULES.md) para o prompt: mantém apenas as primeiras linhas até o limite.
@@ -633,6 +652,15 @@ export async function runCommand(baseDir: string, args: string[], stateDir = bas
     return;
   }
 
+  // Pedido que cita arquivo do projeto ("revisa src/Dropdown.css") é SOBRE esse
+  // arquivo. Com o default `none`, o executor respondia "não tenho acesso, cole o
+  // conteúdo" e o run saía PASS (visto em 2026-12-04). Sem flag e sem env, liga só
+  // leitura; quem passou --agent-tools ou IZANAGI_AGENT_CLI_TOOLS continua mandando.
+  const agentTools = parsed.agentTools ?? inferAgentToolsForTask(task, cwd, process.env);
+  if (agentTools && !parsed.agentTools && !parsed.json) {
+    console.log(`\x1b[90mLeitura do repositório ligada: o pedido cita ${citedProjectFiles(task, cwd).join(', ')}.\x1b[0m`);
+  }
+
   // Adaptive Runtime — único caminho de execução real: planner + graph + adaptive
   // routing + evaluation + tracing + self-healing + memory. Sem modo estático paralelo.
   const resultado = await runRuntime(baseDir, {
@@ -664,7 +692,7 @@ export async function runCommand(baseDir: string, args: string[], stateDir = bas
     ...(parsed.acceptance ? { acceptance: parsed.acceptance } : {}),
     ...(parsed.allowedTools ? { allowedTools: parsed.allowedTools } : {}),
     ...(parsed.verifyTests ? { verifyTests: true } : {}),
-    ...(parsed.agentTools ? { agentTools: parsed.agentTools } : {}),
+    ...(agentTools ? { agentTools } : {}),
     ...(parsed.minQuality !== undefined ? { minQuality: parsed.minQuality } : {}),
     stateDir,
     explicitAgent: Boolean(agentId),

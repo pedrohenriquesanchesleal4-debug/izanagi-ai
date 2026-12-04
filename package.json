@@ -29,6 +29,7 @@
     "testing",
     ".opencode",
     ".claude",
+    "!.claude/skills/*/data",
     ".codex",
     ".cursor",
     ".github",

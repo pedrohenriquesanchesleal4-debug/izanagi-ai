@@ -17,7 +17,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateArtifact, looksLikeStagedToolTranscript } from '../contracts/artifacts.js';
+import { validateArtifact, looksLikeStagedToolTranscript, looksLikeNoAccessRefusal } from '../contracts/artifacts.js';
 import { acceptanceForKind } from '../orchestration/commander.js';
 import { VerificationEngine } from '../verification/engine.js';
 import type { AcceptanceCriterion, TaskContract } from '../contracts/task-contract.js';
@@ -145,4 +145,32 @@ test('executor que não chegou à API é falha de processo, e retentar não cons
   }));
   assert.ok(!real.includes(EXECUTOR_UNAVAILABLE));
   assert.ok(real.includes('context too long'));
+});
+
+// Run real de 2026-12-04: executor em `none`, pedido citando src/Dropdown.css.
+const RECUSA_SEM_ACESSO = [
+  'Não tenho acesso a ferramentas nesta execução (sem leitura de arquivos, sem busca no repositório), então não consigo abrir `src/Dropdown.css` e `src/Dropdown.tsx` para revisar o conteúdo real dessas animações.',
+  '',
+  'Para fazer a revisão, preciso que você cole aqui o conteúdo dos dois arquivos, ou rode esta tarefa numa sessão com ferramentas de leitura habilitadas.',
+  '',
+  'Envie o conteúdo dos arquivos e faço a revisão completa com veredito.',
+].join('\n');
+
+test('recusa por falta de acesso não passa como resposta', () => {
+  assert.equal(looksLikeNoAccessRefusal(RECUSA_SEM_ACESSO), true);
+  const report = validateArtifact('raw', RECUSA_SEM_ACESSO);
+  assert.equal(report.valid, false);
+  assert.ok(report.issues.some((i) => i.includes('recusa por falta de acesso')));
+  assert.equal(looksLikeNoAccessRefusal("I don't have access to the files. Please paste the contents here."), true);
+});
+
+test('resposta que menciona acesso, mas responde, continua válida', () => {
+  const resposta = [
+    'Veredito: BLOQUEAR. Sem acesso ao banco de produção, assumi o schema do arquivo de migração.',
+    'A transição usa ease-in na entrada e anima width no badge, o que força reflow a cada quadro.',
+  ].join('\n');
+  assert.equal(looksLikeNoAccessRefusal(resposta), false);
+  assert.ok(validateArtifact('raw', resposta).valid);
+  // Pedir dado extra no fim, depois de responder, também não é recusa.
+  assert.equal(looksLikeNoAccessRefusal('Revisão feita acima. Se quiser, cole o código do Modal também.'), false);
 });

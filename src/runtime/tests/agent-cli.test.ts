@@ -36,7 +36,7 @@ import { cacheKey } from '../cache/response-cache.js';
 import { AgentCapabilityRegistry } from '../registry/capabilities.js';
 import { validateArtifact } from '../contracts/artifacts.js';
 import { surveyProject } from '../tools/project-survey.js';
-import { parseRunArgs } from '../../cli/commands/run.js';
+import { parseRunArgs, inferAgentToolsForTask, citedProjectFiles } from '../../cli/commands/run.js';
 import { ModelRouter, DEFAULT_PROVIDERS } from '../model/router.js';
 
 /* ============================ FIXTURES REAIS ============================ */
@@ -615,5 +615,21 @@ test('router: os 22 agentes core declaram um hint que o roteador entende', () =>
       ModelRouter.tierForHint(a.modelHint),
       `${a.id}: hint "${a.modelHint}" não mapeia para nenhum tier`,
     );
+  }
+});
+
+test('pedido que cita arquivo do projeto liga leitura sozinho; env explícito manda', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'izn-cited-'));
+  try {
+    fs.mkdirSync(path.join(dir, 'src'));
+    fs.writeFileSync(path.join(dir, 'src', 'Dropdown.css'), '.a{}');
+    const task = 'revisa as animações do src/Dropdown.css e src/Fantasma.tsx';
+    assert.deepEqual(citedProjectFiles(task, dir), ['src/Dropdown.css']);
+    assert.equal(inferAgentToolsForTask(task, dir, {}), 'read');
+    assert.equal(inferAgentToolsForTask(task, dir, { IZANAGI_AGENT_CLI_TOOLS: 'none' }), undefined, 'escolha explícita vence');
+    assert.equal(inferAgentToolsForTask('cria uma landing de pizzaria', dir, {}), undefined);
+    assert.equal(inferAgentToolsForTask('revisa src/Fantasma.tsx', dir, {}), undefined, 'arquivo que não existe não liga nada');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });

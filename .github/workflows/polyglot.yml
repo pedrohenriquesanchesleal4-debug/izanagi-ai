@@ -55,6 +55,14 @@ jobs:
         run: npm run build
       - name: Test
         run: npm test
+      # Migradores: Node puro, sem build. O teste cobre scripts/ e data/ das skills;
+      # os dois --check pegam fonte editada sem regenerar o derivado (.skills/, YAML).
+      - name: Test skill-migrator
+        run: node --test packages/skill-migrator/migrate.test.mjs
+      - name: Drift check (skills v1 vs .skills v2)
+        run: node packages/skill-migrator/cli.mjs --check
+      - name: Drift check (agents JSON vs YAML)
+        run: node packages/agent-migrator/cli.mjs --check
       # Requer dist/ do step Build anterior (verify não builda; consome).
       - name: Verify (sandbox install)
         run: npm run verify

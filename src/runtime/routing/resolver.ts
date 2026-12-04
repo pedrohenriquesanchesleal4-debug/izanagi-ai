@@ -10,7 +10,7 @@
 import fs from 'fs';
 import path from 'path';
 import type { CandidateScore, SkillManifest } from '../types.js';
-import { CandidateScorer, semanticRelevance } from './scorer.js';
+import { CandidateScorer, capabilityCoverage, semanticRelevance } from './scorer.js';
 import type { MemoryStore } from '../memory/store.js';
 
 export interface ResolvedSkill {
@@ -235,8 +235,21 @@ export class SkillResolver {
    * description) + histórico de sucesso da memória.
    */
   rankSkills(query: string, limit = 8): ResolvedSkill[] {
-    const results: ResolvedSkill[] = [];
+    // Uma entrada por SKILL, não por alias. O resolver tem 361 aliases e vários
+    // apontam para o mesmo arquivo (`remotion` e `remotion-video`, `design` e
+    // `signature-experience`): sem isto o top-N enchia de cópias da mesma skill.
+    // Fica o alias igual ao nome da skill quando existe, senão o primeiro.
+    const byFile = new Map<string, string>();
     for (const alias of this.aliases.keys()) {
+      const loaded = this.loadSkill(alias);
+      if (!loaded) continue;
+      const current = byFile.get(loaded.file);
+      if (current === undefined || (alias === loaded.manifest.name && current !== loaded.manifest.name)) {
+        byFile.set(loaded.file, alias);
+      }
+    }
+    const results: Array<ResolvedSkill & { coverage: number }> = [];
+    for (const alias of byFile.values()) {
       const loaded = this.loadSkill(alias);
       if (!loaded) continue;
       const { manifest, file } = loaded;
@@ -255,9 +268,20 @@ export class SkillResolver {
         cost: costNumber(manifest.tokenBudget),
         latency: 0.5,
       });
-      results.push({ alias, path: file, manifest, score });
+      results.push({ alias, path: file, manifest, score, coverage: capabilityCoverage(query, haystack) });
     }
-    return results.sort((a, b) => b.score.finalScore - a.score.finalScore).slice(0, limit);
+    // `semanticRelevance` satura (um termo longo em comum já dá ~0.8), então nota
+    // final empata muito. Visto em 2026-12-04: "revisa as animações do
+    // src/Dropdown.css" empatava remotion-video, emil-kowalski e design em 0.75 e
+    // o vídeo programático ganhava pela ordem do arquivo. No empate (2 casas),
+    // decide quanto do pedido a skill cobre.
+    return results
+      .sort((a, b) => {
+        const diff = Math.round(b.score.finalScore * 100) - Math.round(a.score.finalScore * 100);
+        return diff !== 0 ? diff : b.coverage - a.coverage;
+      })
+      .slice(0, limit)
+      .map(({ coverage: _coverage, ...skill }) => skill);
   }
 
   /** Busca skills por termo com ranking ponderado, deduplicação e filtros (para `izanagi skill search/find`). */

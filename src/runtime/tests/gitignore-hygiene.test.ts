@@ -109,4 +109,22 @@ test('measureContextCost: soma frontmatter por escopo e conta CLAUDE.md', async 
   assert.equal(rows[1].items, 1);
   assert.ok(rows[1].chars < 60, 'corpo da skill não conta');
   assert.equal(rows[4].items, 0);
+  assert.deepEqual(rows[1].largest.map((x) => x.name), ['a']);
+  assert.deepEqual(rows[0].largest, []);
+});
+
+test('exportToClaude: agente pede o servidor do Chrome por curinga, não nome a nome', async () => {
+  const { exportToClaude, CLAUDE_CHROME_TOOLS } = await import('../../exporters.js');
+  assert.deepEqual(CLAUDE_CHROME_TOOLS, ['ToolSearch', 'mcp__claude-in-chrome__*']);
+  const proj = tmpProject();
+  fs.mkdirSync(path.join(proj, 'agents'), { recursive: true });
+  fs.writeFileSync(
+    path.join(proj, 'agents', 'qa-agent.json'),
+    JSON.stringify({ id: 'qa', name: 'QA', role: 'qa', description: 'testes', system_prompt: 'x' }),
+  );
+  exportToClaude(proj);
+  const md = fs.readFileSync(path.join(proj, '.claude', 'agents', 'qa.md'), 'utf-8');
+  const tools = /^tools: (.*)$/m.exec(md)?.[1] ?? '';
+  assert.match(tools, /mcp__claude-in-chrome__\*/);
+  assert.doesNotMatch(tools, /mcp__claude-in-chrome__navigate/);
 });

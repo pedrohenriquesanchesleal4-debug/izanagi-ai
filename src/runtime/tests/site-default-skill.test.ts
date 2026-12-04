@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { getPackageDir } from '../../installer.js';
 import {
   selectRelevantSkillsWithProvenance,
   LEGACY_SKILL_ALIASES,
@@ -119,4 +120,14 @@ test('modo padrão de toda CLI manda pedido-verbo de interface para os fluxos da
   assert.match(DEFAULT_ORCHESTRATOR_MODE, /Parte C do `references\.md`/);
   assert.match(DEFAULT_ORCHESTRATOR_MODE, /scripts\/shifts\.cjs/);
   assert.match(DEFAULT_ORCHESTRATOR_MODE, /lista curada de `emil-kowalski`/);
+});
+
+test('rankSkills: uma entrada por skill e, no empate, quem cobre mais do pedido', async () => {
+  const { SkillResolver } = await import('../routing/resolver.js');
+  const r = new SkillResolver({ baseDir: getPackageDir() });
+  const review = r.rankSkills('revisa as animações do src/Dropdown.css: essas animações estão certas?', 6);
+  assert.equal(review[0]?.alias, 'design', `veio ${review.map((s) => s.alias).join(', ')}`);
+  const files = review.map((s) => s.path);
+  assert.equal(new Set(files).size, files.length, 'alias repetido da mesma skill');
+  assert.equal(r.rankSkills('cria um vídeo programático com remotion', 3)[0]?.alias, 'remotion-video');
 });

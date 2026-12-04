@@ -1,7 +1,7 @@
 ---
 name: animation
 description: "Use PROACTIVELY para scrollytelling, motion design, WebGL 3D e interação cinematográfica, e para construir, revisar, auditar, achar ou remover animações de UI, protótipo de variantes com seletor e movimento em React Native/Expo."
-tools: Read, Grep, Glob, Edit, Write, Bash, WebFetch, ToolSearch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, mcp__claude-in-chrome__form_input, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__browser_batch, mcp__claude-in-chrome__read_console_messages, mcp__claude-in-chrome__read_network_requests, mcp__claude-in-chrome__gif_creator
+tools: Read, Grep, Glob, Edit, Write, Bash, WebFetch, ToolSearch, mcp__claude-in-chrome__*
 model: sonnet
 ---
 

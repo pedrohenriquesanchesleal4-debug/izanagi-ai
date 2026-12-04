@@ -276,6 +276,35 @@ export function looksLikeStagedToolTranscript(text: string): boolean {
  */
 const MIN_PROSE_AFTER_TRANSCRIPT = 200;
 
+/** Executor declara que não consegue ler/abrir o que o pedido cita. */
+const NO_ACCESS_MARKERS = [
+  /n[ãa]o\s+(?:tenho|tive|h[áa])\s+acesso\s+(?:a|à|às|aos|ao)\s+(?:ferramentas?|arquivos?|leitura|reposit[óo]rio|c[óo]digo)/i,
+  /n[ãa]o\s+consigo\s+(?:abrir|ler|acessar)\s+(?:o|os|a|as|esse|esses|este|estes)?\s*(?:arquivos?|`)/i,
+  /sem\s+(?:acesso\s+a\s+|ferramentas?\s+de\s+)?leitura\s+de\s+arquivos/i,
+  /\bI\s+(?:don't|do\s+not|can't|cannot)\s+(?:have\s+)?(?:access\s+to|read|open)\s+(?:the\s+|your\s+|these\s+)?(?:files?|repository|repo|tools|code|`)/i,
+];
+
+/** E devolve o trabalho a quem pediu: "cole aqui o conteúdo", "paste the file". */
+const HAND_BACK_MARKERS = [
+  /\b(?:cole|envie|mande|compartilhe|copie)\s+(?:aqui\s+)?(?:o|os)\s+(?:conte[úu]do|c[óo]digo|arquivos?)/i,
+  /\b(?:paste|share|send)\s+(?:the|your)\s+(?:contents?|code|files?)/i,
+  /--agent-tools|sess[ãa]o\s+com\s+ferramentas/i,
+];
+
+/**
+ * Recusa por falta de acesso: o executor rodou sem tools, viu que o pedido cita
+ * arquivos e devolveu "cole aqui o conteúdo". Não é resposta: é o pedido de volta.
+ *
+ * O caso que motivou (2026-12-04): `izanagi run "revisa as animações do
+ * src/Dropdown.css"` com o executor em `none` gravou exatamente isso e o run saiu
+ * PASS com score 1. Exige os DOIS sinais (falta de acesso e devolução), porque
+ * uma resposta legítima pode mencionar acesso ("sem acesso ao banco, assumi X")
+ * ou pedir mais dado no fim, mas não as duas coisas no lugar do trabalho.
+ */
+export function looksLikeNoAccessRefusal(text: string): boolean {
+  return NO_ACCESS_MARKERS.some((re) => re.test(text)) && HAND_BACK_MARKERS.some((re) => re.test(text));
+}
+
 export function hashContent(content: string): string {
   return crypto.createHash('sha1').update(content).digest('hex').slice(0, 12);
 }
@@ -363,6 +392,9 @@ export function validateArtifact(kind: ArtifactKind, content: unknown): Validati
   // encenação passaria batida e seria ENTREGUE como resposta.
   if (!schema.capturedOutput && looksLikeStagedToolTranscript(text)) {
     issues.push('transcrição de tool encenada: o artefato narra leituras/comandos em vez de responder');
+  }
+  if (!schema.capturedOutput && looksLikeNoAccessRefusal(text)) {
+    issues.push('recusa por falta de acesso: o executor pede o conteúdo de volta em vez de responder (rode com --agent-tools read)');
   }
   // A varredura anti-stub pressupõe texto AUTORAL. Num artefato que é saída
   // capturada de um processo, ela mede o vocabulário do programa que rodou.

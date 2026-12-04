@@ -10,6 +10,8 @@ export interface ContextCost {
   items: number;
   chars: number;
   tokens: number;
+  /** Os itens mais pesados do escopo (nome e caracteres), do maior para o menor. */
+  largest: Array<{ name: string; chars: number }>;
 }
 
 const approxTokens = (chars: number): number => Math.ceil(chars / 4);
@@ -27,22 +29,23 @@ function frontmatterChars(file: string): number {
 }
 
 function scanDir(label: string, dir: string, pick: (entry: string) => string): ContextCost {
-  let items = 0;
-  let chars = 0;
+  const sizes: Array<{ name: string; chars: number }> = [];
   if (fs.existsSync(dir)) {
     for (const e of fs.readdirSync(dir)) {
       const f = pick(path.join(dir, e));
-      if (fs.existsSync(f) && fs.statSync(f).isFile()) { items++; chars += frontmatterChars(f); }
+      if (fs.existsSync(f) && fs.statSync(f).isFile()) sizes.push({ name: e.replace(/\.md$/, ''), chars: frontmatterChars(f) });
     }
   }
-  return { label, path: dir, items, chars, tokens: approxTokens(chars) };
+  const chars = sizes.reduce((sum, x) => sum + x.chars, 0);
+  const largest = [...sizes].sort((a, b) => b.chars - a.chars).slice(0, 5);
+  return { label, path: dir, items: sizes.length, chars, tokens: approxTokens(chars), largest };
 }
 
 /** Custo fixo de contexto (carregado em toda sessão), por escopo: global e projeto. */
 export function measureContextCost(projectRoot: string, home: string = os.homedir()): ContextCost[] {
   const docCost = (label: string, file: string): ContextCost => {
     const chars = sizeOf(file);
-    return { label, path: file, items: chars > 0 ? 1 : 0, chars, tokens: approxTokens(chars) };
+    return { label, path: file, items: chars > 0 ? 1 : 0, chars, tokens: approxTokens(chars), largest: [] };
   };
   return [
     docCost('CLAUDE.md global', path.join(home, '.claude', 'CLAUDE.md')),
@@ -66,6 +69,16 @@ function contextReport(asJson: boolean): void {
     console.log(`  ${r.label.padEnd(34)} ${String(r.items).padStart(4)} itens  ~${String(r.tokens).padStart(5)} tokens`);
   }
   console.log(`  ${'TOTAL'.padEnd(34)} ${''.padStart(10)}  ~${String(total).padStart(5)} tokens`);
+  const heavy = rows
+    .flatMap((r) => r.largest.map((x) => ({ ...x, label: r.label })))
+    .sort((a, b) => b.chars - a.chars)
+    .slice(0, 8);
+  if (heavy.length > 0) {
+    console.log('\n  Mais pesados (frontmatter inteiro: description, tools e o resto do cabeçalho):');
+    for (const h of heavy) {
+      console.log(`    ${h.name.padEnd(30)} ~${String(approxTokens(h.chars)).padStart(4)} tokens  \x1b[90m${h.label}\x1b[0m`);
+    }
+  }
   const dupSkills = rows[1].items > 0 && rows[4].items > 0;
   const dupAgents = rows[2].items > 0 && rows[5].items > 0;
   if (dupSkills || dupAgents) {
