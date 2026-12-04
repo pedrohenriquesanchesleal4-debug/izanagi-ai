@@ -303,6 +303,7 @@ function showHelp(): void {
   \x1b[32mmemory inspect|search|delete\x1b[0m   Memória persistente (patterns, learnings, stats, delete seletivo).
   \x1b[32mmodels [list|benchmark] [--json]\x1b[0m Catálogo de modelos + benchmark e roteamento por papel.
   \x1b[32mbudget [run-id] [--json]\x1b[0m       Para onde foi o orçamento: tokens por fase, custo, cache, degradação.
+  \x1b[32mbudget --context [--json]\x1b[0m      Custo fixo de contexto por sessão: CLAUDE.md, skills e agentes, global e projeto.
   \x1b[32mdiagnose\x1b[0m                       Diagnóstico profundo do runtime.
   \x1b[32mpolyglot status [--json|--strict]\x1b[0m Saúde dos núcleos poliglotas (Rust, Go, Python, packages TS) — diagnóstico, exit 0; --strict sai 1 se algo ausente.
   \x1b[32mdashboard [--port N]\x1b[0m           Sobe o Dashboard local (Run Explorer, Arena, Memory) em http://localhost.

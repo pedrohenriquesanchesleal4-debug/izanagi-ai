@@ -1,8 +1,82 @@
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
 import { TraceStore } from '../../runtime/observability/tracer.js';
 import { ExecutionBudget, type TokenTelemetry } from '../../runtime/token/execution-budget.js';
 
+export interface ContextCost {
+  label: string;
+  path: string;
+  items: number;
+  chars: number;
+  tokens: number;
+}
+
+const approxTokens = (chars: number): number => Math.ceil(chars / 4);
+
+function sizeOf(file: string): number {
+  try { return fs.statSync(file).size; } catch { return 0; }
+}
+
+/** Frontmatter (name + description) é o que a CLI mantém sempre carregado por skill/agente. */
+function frontmatterChars(file: string): number {
+  try {
+    const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fs.readFileSync(file, 'utf-8'));
+    return m ? m[1].length : 0;
+  } catch { return 0; }
+}
+
+function scanDir(label: string, dir: string, pick: (entry: string) => string): ContextCost {
+  let items = 0;
+  let chars = 0;
+  if (fs.existsSync(dir)) {
+    for (const e of fs.readdirSync(dir)) {
+      const f = pick(path.join(dir, e));
+      if (fs.existsSync(f) && fs.statSync(f).isFile()) { items++; chars += frontmatterChars(f); }
+    }
+  }
+  return { label, path: dir, items, chars, tokens: approxTokens(chars) };
+}
+
+/** Custo fixo de contexto (carregado em toda sessão), por escopo: global e projeto. */
+export function measureContextCost(projectRoot: string, home: string = os.homedir()): ContextCost[] {
+  const docCost = (label: string, file: string): ContextCost => {
+    const chars = sizeOf(file);
+    return { label, path: file, items: chars > 0 ? 1 : 0, chars, tokens: approxTokens(chars) };
+  };
+  return [
+    docCost('CLAUDE.md global', path.join(home, '.claude', 'CLAUDE.md')),
+    scanDir('skills globais (frontmatter)', path.join(home, '.claude', 'skills'), (d) => path.join(d, 'SKILL.md')),
+    scanDir('agentes globais (frontmatter)', path.join(home, '.claude', 'agents'), (f) => f),
+    docCost('CLAUDE.md do projeto', path.join(projectRoot, 'CLAUDE.md')),
+    scanDir('skills do projeto (frontmatter)', path.join(projectRoot, '.claude', 'skills'), (d) => path.join(d, 'SKILL.md')),
+    scanDir('agentes do projeto (frontmatter)', path.join(projectRoot, '.claude', 'agents'), (f) => f),
+  ];
+}
+
+function contextReport(asJson: boolean): void {
+  const rows = measureContextCost(process.cwd());
+  const total = rows.reduce((s, r) => s + r.tokens, 0);
+  if (asJson) {
+    console.log(JSON.stringify({ rows, totalTokens: total }, null, 2));
+    return;
+  }
+  console.log('\n\x1b[36m=== Custo fixo de contexto (toda sessão) ===\x1b[0m');
+  for (const r of rows) {
+    console.log(`  ${r.label.padEnd(34)} ${String(r.items).padStart(4)} itens  ~${String(r.tokens).padStart(5)} tokens`);
+  }
+  console.log(`  ${'TOTAL'.padEnd(34)} ${''.padStart(10)}  ~${String(total).padStart(5)} tokens`);
+  const dupSkills = rows[1].items > 0 && rows[4].items > 0;
+  const dupAgents = rows[2].items > 0 && rows[5].items > 0;
+  if (dupSkills || dupAgents) {
+    console.log('\n\x1b[33mAviso:\x1b[0m skills/agentes existem no escopo global e no do projeto. Rode \x1b[36mizanagi init\x1b[0m de novo: com a instalação global, o projeto fica enxuto.');
+  }
+  console.log('\x1b[90mEstimativa: 4 caracteres por token. Corpo das skills só entra quando a skill ativa.\x1b[0m\n');
+}
+
 /**
- * `izanagi budget <run-id>`: para onde foi o orçamento daquele run.
+ * `izanagi budget <run-id>`: para onde foi o orçamento daquele run. Com `--context`,
+ * mede o custo fixo de contexto (CLAUDE.md, frontmatter de skills e agentes) por escopo.
  *
  * Lê a telemetria persistida no trace (Token Economy Engine): tokens por fase,
  * custo estimado, cache, paralelismo, escaladas de modelo, retries e passos de
@@ -10,6 +84,10 @@ import { ExecutionBudget, type TokenTelemetry } from '../../runtime/token/execut
  */
 export function budgetCommand(baseDir: string, args: string[]): void {
   const asJson = args.includes('--json');
+  if (args.includes('--context')) {
+    contextReport(asJson);
+    return;
+  }
   const runId = args.find((a) => !a.startsWith('-'));
   const store = new TraceStore({ baseDir });
 

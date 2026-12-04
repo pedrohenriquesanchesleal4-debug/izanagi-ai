@@ -96,3 +96,17 @@ test('exportToClaude: com instalação global presente, o projeto não duplica a
   assert.ok(fs.existsSync(path.join(full, '.claude', 'agents', 'orchestrator.md')));
   assert.ok(fs.statSync(path.join(slim, 'CLAUDE.md')).size < fs.statSync(path.join(full, 'CLAUDE.md')).size);
 });
+
+test('measureContextCost: soma frontmatter por escopo e conta CLAUDE.md', async () => {
+  const { measureContextCost } = await import('../../cli/commands/budget.js');
+  const home = tmpProject();
+  const proj = tmpProject();
+  fs.mkdirSync(path.join(home, '.claude', 'skills', 'a'), { recursive: true });
+  fs.writeFileSync(path.join(home, '.claude', 'skills', 'a', 'SKILL.md'), '---\nname: a\ndescription: "x"\n---\n' + 'corpo '.repeat(500));
+  fs.writeFileSync(path.join(home, '.claude', 'CLAUDE.md'), 'y'.repeat(400));
+  const rows = measureContextCost(proj, home);
+  assert.equal(rows[0].tokens, 100);
+  assert.equal(rows[1].items, 1);
+  assert.ok(rows[1].chars < 60, 'corpo da skill não conta');
+  assert.equal(rows[4].items, 0);
+});
