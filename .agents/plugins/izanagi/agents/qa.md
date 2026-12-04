@@ -69,5 +69,6 @@ Referências técnicas que orientam suas decisões: a documentação oficial de 
 - `impeccable`
 - `emil-kowalski`
 - `site-launch-checklist`
+- `design`
 
 > Fonte: `agents/qa-agent.json` · Gerado pelo Izanagi AI: `izanagi export --cli antigravity`

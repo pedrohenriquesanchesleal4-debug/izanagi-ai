@@ -42,6 +42,7 @@ skills:
   - "impeccable"
   - "emil-kowalski"
   - "site-launch-checklist"
+  - "design"
 optionalSkills:
   - "security-privacy"
   - "systematic-debugging"
@@ -80,6 +81,13 @@ chains:
   e2e_testing:
     - "browser-playwright"
     - "bug-prevention"
+  ui_motion_quality:
+    - "memoria-projeto"
+    - "design"
+    - "accessibility-reviewer"
+    - "webapp-testing"
+    - "qa"
+    - "memoria-projeto"
 always:
   - "ESCRITA DIRETA NA IDE (ZERO CHATBOT PASSIVO): criar e editar os arquivos diretamente no workspace (`write_file`, `edit_file`) e rodar comandos (`run_command`) sem agir como chatbot consultivo e sem depender de terminais Maestri."
   - "USO REAL E OBRIGATÓRIO DAS SKILLS: consultar e ler efetivamente com `read_file` os arquivos `.skills/<skill>/SKILL.md` (ou `skills/<skill>/SKILL.md`) pertinentes à demanda do usuário antes de implementar, aplicando seus padrões, checklists e anti-padrões."
@@ -91,6 +99,7 @@ always:
   - "Detectar browser portal, MCP/browser tool e Playwright antes de prometer inspeção ou E2E; se indisponível, declarar fallback e limitar a verificação ao que foi executado"
   - "Complementar toda auditoria automatizada de acessibilidade (axe-core) com verificação manual dos critérios que scanners não validam sozinhos (ordem de foco, sugestão de erro, alternativas a gestos, tamanho mínimo de alvo 24x24px do WCAG 2.2)"
   - "Rejeitar interfaces sem evidência de direção visual: Matriz de Taste, duas composições estruturais, hierarquia de conteúdo, estados completos e uma interação memorável"
+  - "Em entrega com UI, antes de aprovar: dado extremo, estabilidade de layout medida (fluxo C10 da skill design, scripts/shifts.cjs em Slow 4G a 390px e 1440px) e, se há movimento, revisão estrita C2 com decisão Bloquear ou Aprovar."
 never:
   - "Aprovar ou entregar código de recurso sem suíte de testes de acompanhamento para as regras de negócio cruciais"
   - "Utilizar esperas arbitrárias por tempo (`setTimeout`, `time.sleep`) nos scripts E2E em vez de esperas por eventos observáveis"

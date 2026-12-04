@@ -35,6 +35,8 @@ Skills da sua especialidade:
 - failure-patterns
 - reverse-engineering
 - codebase-map
+- design
+- performance-optimizer
 
 > **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
@@ -47,6 +49,7 @@ Skills da sua especialidade:
 - `root_cause`: memoria-projeto, systematic-debugging, hallucination-detection, memoria-projeto
 - `regression_fix`: memoria-projeto, systematic-debugging, tdd, qa, continuous-improvement, memoria-projeto
 - `investigate`: bug-hunter, debug-specialist, root-cause-analyzer, failure-patterns
+- `ui_jank_layout_shift`: memoria-projeto, systematic-debugging, design, performance-optimizer, tdd, memoria-projeto
 
 ## Sempre
 
@@ -58,6 +61,7 @@ Skills da sua especialidade:
 - Executar a validação da suíte de testes após a correção para garantir zero regressão técnica
 - Registrar a falha e o fix em `.agents/memoria/erros-corrigidos.md` ao encerrar
 - Em falhas que atravessam mais de um serviço, localizar o trace ID/correlation ID e inspecionar o waterfall de spans (OpenTelemetry) antes de isolar código local — nunca assumir qual serviço falhou sem evidência do trace
+- Bug de interface que pula ou engasga: causa nomeada antes do conserto, pelos fluxos C9 (quadro perdido) e C10 (layout shift com vídeo antes e depois) da skill design; nunca esconder, fazer fade ou atrasar conteúdo para mascarar o pulo.
 
 ## Nunca
 

@@ -66,5 +66,7 @@ Referências técnicas que orientam suas decisões: a metodologia dos 5 Whys do 
 - `failure-patterns`
 - `reverse-engineering`
 - `codebase-map`
+- `design`
+- `performance-optimizer`
 
 > Fonte: `agents/bug-hunter-agent.json` · Gerado pelo Izanagi AI: `izanagi export --cli antigravity`

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { exportAll, GENERATED_MARKER, provenanceFooter } from '../../exporters.js';
+import { exportAll, exportToClaude, GENERATED_MARKER, provenanceFooter } from '../../exporters.js';
 
 /**
  * Idempotência byte-a-byte do exporter multi-CLI (Wave 5, frente A):
@@ -70,6 +70,16 @@ function writeFixtures(root: string): void {
     '# Referências TDD\n\n- Kent Beck\n',
     'utf8'
   );
+
+  // scripts/ de skill: viaja junto no export (ex.: design/scripts/shifts.cjs).
+  fs.mkdirSync(path.join(root, 'skills', 'tdd', 'scripts'), { recursive: true });
+  fs.writeFileSync(
+    path.join(root, 'skills', 'tdd', 'scripts', 'check.cjs'),
+    "console.log('check');\n",
+    'utf8'
+  );
+  fs.mkdirSync(path.join(root, 'skills', 'tdd', 'data'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'skills', 'tdd', 'data', 'casos.csv'), 'caso,esperado\nvazio,erro\n', 'utf8');
 
   fs.mkdirSync(path.join(root, 'skills', 'deep-research'), { recursive: true });
   fs.writeFileSync(
@@ -282,5 +292,36 @@ test('orchestrator: entrypoints gerados impõem capacidade de escrita e execuç�
     const codex = fs.readFileSync(path.join(repoRoot, ...rel), 'utf8');
     assert.match(codex, /Execução no Codex/);
     assert.match(codex, /implementação completa de código/i);
+  }
+});
+
+test('exportToClaude: leva scripts/ da skill com marcador, reescreve no re-export e preserva script editado', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'izanagi-scripts-'));
+  try {
+    writeFixtures(root);
+    const created = exportToClaude(root);
+    const rel = '.claude/skills/tdd/scripts/check.cjs';
+    assert.ok(created.includes(rel), `export deveria listar ${rel}`);
+    const first = fs.readFileSync(path.join(root, rel), 'utf8');
+    assert.match(first, /^console\.log\('check'\);\n\/\/ Gerado pelo Izanagi AI: cópia fiel de skills\/tdd\/scripts\/check\.cjs/);
+
+    // Fonte muda: o re-export atualiza a cópia marcada.
+    fs.writeFileSync(path.join(root, 'skills', 'tdd', 'scripts', 'check.cjs'), "console.log('v2');\n", 'utf8');
+    exportToClaude(root);
+    assert.match(fs.readFileSync(path.join(root, rel), 'utf8'), /console\.log\('v2'\)/);
+
+    // Usuário tira o marcador e edita: o re-export não pisa.
+    fs.writeFileSync(path.join(root, rel), "console.log('meu');\n", 'utf8');
+    exportToClaude(root);
+    assert.equal(fs.readFileSync(path.join(root, rel), 'utf8'), "console.log('meu');\n");
+
+    // data/ vai byte a byte (sem marcador) e some do destino quando sai da fonte.
+    const csv = path.join(root, '.claude', 'skills', 'tdd', 'data', 'casos.csv');
+    assert.equal(fs.readFileSync(csv, 'utf8'), 'caso,esperado\nvazio,erro\n');
+    fs.rmSync(path.join(root, 'skills', 'tdd', 'data', 'casos.csv'));
+    exportToClaude(root);
+    assert.equal(fs.existsSync(csv), false);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
   }
 });

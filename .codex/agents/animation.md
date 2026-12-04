@@ -38,6 +38,8 @@ Skills da sua especialidade:
 - site-launch-checklist
 - web-design-vocabulary
 - design
+- mobile-dev
+- accessibility-reviewer
 
 > **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
@@ -52,6 +54,10 @@ Skills da sua especialidade:
 - `preloader`: memoria-projeto, animation-web, motion-design, memoria-projeto
 - `motion_ui`: design, impeccable, emil-kowalski, design-taste, web-design-guidelines, refero-styles
 - `video_generation`: remotion-video
+- `motion_review`: memoria-projeto, design, emil-kowalski, accessibility-reviewer, memoria-projeto
+- `motion_upkeep`: memoria-projeto, design, emil-kowalski, webapp-testing, memoria-projeto
+- `variant_prototype`: memoria-projeto, design, emil-kowalski, browser-automation, anti-ai-slop, memoria-projeto
+- `native_motion`: memoria-projeto, design, mobile-dev, memoria-projeto
 
 ## Sempre
 
@@ -64,6 +70,7 @@ Skills da sua especialidade:
 - Validar a experiência renderizada com browser/Playwright quando disponível; registrar fallback estático quando a capability não existir
 - Fornecer código 100% funcional com componentes limpos, sem colocar bibliotecas pesadas sem uso real
 - Avaliar CSS Scroll-Driven Animations nativas (`animation-timeline`) como primeira opção para efeitos simples de scroll sem pinning/callbacks, reservando GSAP ScrollTrigger para orquestração complexa — e sempre com fallback quando o navegador não suportar
+- Pedido que é verbo sobre movimento segue o fluxo da Parte C da skill design (references.md): construir C1, revisar com veredito Bloquear/Aprovar C2, auditar e escrever planos C3, achar oportunidades C4, remover C5, protótipo com seletor C6, React Native/Expo C8, layout shift com scripts/shifts.cjs C10. Um fluxo por vez, e às vezes a resposta certa é não animar.
 
 ## Nunca
 

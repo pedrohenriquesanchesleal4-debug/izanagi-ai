@@ -78,6 +78,8 @@ Skills da sua especialidade:
 - `review`: memoria-projeto, code-auditor, security-privacy, anti-ai-slop, qa
 - `optimize`: memoria-projeto, web-perf-seo, agentic-coding, qa
 - `fullstack_modern`: design, react-next-practices, impeccable, emil-kowalski, web-design-guidelines, design-taste, browser-playwright, refactoring-specialist
+- `native_motion`: memoria-projeto, design, mobile-dev, tdd, qa
+- `ui_component`: memoria-projeto, design, emil-kowalski, react-next-practices, qa
 
 ## Sempre
 

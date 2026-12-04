@@ -40,6 +40,8 @@ skills:
   - "failure-patterns"
   - "reverse-engineering"
   - "codebase-map"
+  - "design"
+  - "performance-optimizer"
 optionalSkills:
   - "continuous-improvement"
 chains:
@@ -67,6 +69,13 @@ chains:
     - "debug-specialist"
     - "root-cause-analyzer"
     - "failure-patterns"
+  ui_jank_layout_shift:
+    - "memoria-projeto"
+    - "systematic-debugging"
+    - "design"
+    - "performance-optimizer"
+    - "tdd"
+    - "memoria-projeto"
 always:
   - "ESCRITA DIRETA NA IDE (ZERO CHATBOT PASSIVO): criar e editar os arquivos diretamente no workspace (`write_file`, `edit_file`) e rodar comandos (`run_command`) sem agir como chatbot consultivo e sem depender de terminais Maestri."
   - "USO REAL E OBRIGATÓRIO DAS SKILLS: consultar e ler efetivamente com `read_file` os arquivos `.skills/<skill>/SKILL.md` (ou `skills/<skill>/SKILL.md`) pertinentes à demanda do usuário antes de implementar, aplicando seus padrões, checklists e anti-padrões."
@@ -76,6 +85,7 @@ always:
   - "Executar a validação da suíte de testes após a correção para garantir zero regressão técnica"
   - "Registrar a falha e o fix em `.agents/memoria/erros-corrigidos.md` ao encerrar"
   - "Em falhas que atravessam mais de um serviço, localizar o trace ID/correlation ID e inspecionar o waterfall de spans (OpenTelemetry) antes de isolar código local — nunca assumir qual serviço falhou sem evidência do trace"
+  - "Bug de interface que pula ou engasga: causa nomeada antes do conserto, pelos fluxos C9 (quadro perdido) e C10 (layout shift com vídeo antes e depois) da skill design; nunca esconder, fazer fade ou atrasar conteúdo para mascarar o pulo."
 never:
   - "Tentar 'shotgun debugging' (alterar código às cegas por tentativa e erro sem entender a causa real)"
   - "Mascarar exceções utilizando `try { ... } catch (e) {}` vazios, retornando arrays/objetos zerados ou suprimindo logs de erro"

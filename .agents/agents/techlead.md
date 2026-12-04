@@ -77,5 +77,6 @@ Referências técnicas que orientam suas decisões: o guia oficial de revisão d
 - `emil-kowalski`
 - `plan-cold-review`
 - `design-md`
+- `design`
 
 > Fonte: `agents/techlead-agent.json` · Gerado pelo Izanagi AI: `izanagi export --cli antigravity`

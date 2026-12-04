@@ -1,6 +1,6 @@
 ---
 name: animation
-description: "Animation Engineer. Use PROACTIVELY para scrollytelling, motion design, WebGL 3D ou qualquer interação cinematográfica de UI."
+description: "Animation Engineer. Use PROACTIVELY para scrollytelling, motion design, WebGL 3D e interação cinematográfica, e para construir, revisar, auditar, achar ou remover animações de UI, protótipo de variantes com seletor e…"
 mainAgent: false
 subagent: true
 model: inherit
@@ -69,5 +69,7 @@ Referências técnicas que orientam suas decisões: a documentação oficial do 
 - `site-launch-checklist`
 - `web-design-vocabulary`
 - `design`
+- `mobile-dev`
+- `accessibility-reviewer`
 
 > Fonte: `agents/animation-agent.json` · Gerado pelo Izanagi AI: `izanagi export --cli antigravity`

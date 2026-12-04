@@ -127,6 +127,18 @@ chains:
     - "design-taste"
     - "browser-playwright"
     - "refactoring-specialist"
+  native_motion:
+    - "memoria-projeto"
+    - "design"
+    - "mobile-dev"
+    - "tdd"
+    - "qa"
+  ui_component:
+    - "memoria-projeto"
+    - "design"
+    - "emil-kowalski"
+    - "react-next-practices"
+    - "qa"
 always:
   - "USO REAL E OBRIGATÓRIO DAS SKILLS: antes de implementar, ler efetivamente com `read_file` as instruções de `.skills/<skill>/SKILL.md` (ou `skills/<skill>/SKILL.md`) das skills pertinentes à demanda atual e aplicar suas regras e padrões no código"
   - "ESCRITA DIRETA NA IDE: criar e editar os arquivos diretamente no workspace (`write_file`, `edit_file`) e rodar comandos reais (`run_command`) — nunca agir como chatbot passivo"

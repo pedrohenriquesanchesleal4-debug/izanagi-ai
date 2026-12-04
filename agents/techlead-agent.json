@@ -24,7 +24,8 @@
     "impeccable",
     "emil-kowalski",
     "plan-cold-review",
-    "design-md"
+    "design-md",
+    "design"
   ],
   "chains": {
     "review_teach": [
@@ -62,6 +63,14 @@
       "dry-kiss-yagni-validator",
       "clean-code-validator",
       "technical-debt-analyzer"
+    ],
+    "ui_review": [
+      "memoria-projeto",
+      "design",
+      "emil-kowalski",
+      "accessibility-reviewer",
+      "senior-code-reviewer",
+      "memoria-projeto"
     ]
   },
   "always": [

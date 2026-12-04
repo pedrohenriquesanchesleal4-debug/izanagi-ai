@@ -41,6 +41,9 @@ O catálogo tem mais de 100 skills. Ler todas custa caro e não ajuda; não ler 
 | Design system / marca de referência | `design-md` | `anti-ai-slop` |
 | Pedido visual vago, efeito de scroll, hero | `web-design-vocabulary` | `animation-web` |
 | Motion, animação de UI | `design` (ofício de interface), `motion-design` para peça de scroll | `web-perf-seo` |
+| Verbo sobre movimento: anima, revisa, audita, acha, remove, "me dá opções", engasga, página pula, React Native/Expo | `design`, Parte C do `references.md` (fluxos C1 a C11, um por vez) | `accessibility-reviewer`, `qa` |
+| Precisa de toast, dropdown, drawer, command menu, gráfico, arrastar e soltar, virtualização | `emil-kowalski` (lista curada e guia do Sonner) | `design` (movimento do componente) |
+| "Como chama esse efeito?" | `design` C11 (movimento) ou `web-design-vocabulary` (layout e herói) | |
 | Arquitetura / decisão estrutural | `software-architect` | `tradeoff-analyzer` |
 | Plano antes de codar | `grilling` | `plan-cold-review` |
 | Segurança / app feito com IA | `security-swarm-audit` | `defense-in-depth` |

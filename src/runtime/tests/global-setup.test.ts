@@ -26,6 +26,13 @@ test('setupGlobal: deixa Claude, Antigravity, OpenCode e Codex prontos no escopo
     // Catálogo único
     assert.ok(fs.existsSync(path.join(home, '.izanagi', 'skills', 'design', 'SKILL.md')));
     assert.ok(fs.existsSync(path.join(home, '.izanagi', 'skills', 'design', 'references.md')));
+    // scripts/ da skill chega em todo destino (o fluxo C10 manda copiar e rodar o arquivo)
+    assert.ok(fs.existsSync(path.join(home, '.izanagi', 'skills', 'design', 'scripts', 'shifts.cjs')));
+    assert.ok(fs.existsSync(path.join(home, '.claude', 'skills', 'design', 'scripts', 'shifts.cjs')));
+    // ui-ux-pro-max/scripts/search.mjs lê ../data: os dois chegam juntos
+    assert.ok(fs.existsSync(path.join(home, '.izanagi', 'skills', 'ui-ux-pro-max', 'data', 'motion.csv')));
+    assert.ok(fs.existsSync(path.join(home, '.claude', 'skills', 'ui-ux-pro-max', 'scripts', 'search.mjs')));
+    assert.ok(fs.existsSync(path.join(home, '.claude', 'skills', 'ui-ux-pro-max', 'data', 'motion.csv')));
 
     // Claude Code
     const settings = JSON.parse(fs.readFileSync(path.join(home, '.claude', 'settings.json'), 'utf-8'));
@@ -42,6 +49,7 @@ test('setupGlobal: deixa Claude, Antigravity, OpenCode e Codex prontos no escopo
     const plugin = path.join(home, '.gemini', 'config', 'plugins', 'izanagi');
     assert.ok(fs.existsSync(path.join(plugin, 'agents', 'orchestrator.md')));
     assert.ok(fs.existsSync(path.join(plugin, 'library', 'design', 'references.md')));
+    assert.ok(fs.existsSync(path.join(plugin, 'library', 'design', 'scripts', 'shifts.cjs')));
     const gcfg = JSON.parse(fs.readFileSync(path.join(home, '.gemini', 'config', 'config.json'), 'utf-8'));
     assert.equal(gcfg.plugins.izanagi.enabled, true);
 

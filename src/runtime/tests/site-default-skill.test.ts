@@ -79,3 +79,44 @@ test('resolver mantém signature-experience como alias de design', () => {
   assert.ok(fs.existsSync(path.join(process.cwd(), 'skills', 'design', 'SKILL.md')));
   assert.ok(!fs.existsSync(path.join(process.cwd(), 'skills', 'signature-experience')), 'a pasta antiga não coexiste com o alias');
 });
+
+// Fluxos C1 a C11 da skill design: pedido de movimento em app (não é "site") também
+// precisa achar a skill por relevância, senão ela vira skill solta que nenhum nó carrega.
+const APP_CHAIN = ['memoria-projeto', 'frontend', 'react-next-practices', 'tdd', 'qa', 'design', 'emil-kowalski'];
+
+for (const pedido of [
+  'revisa as animações do drawer, está engasgando',
+  'o app parece lento, tem animação demais',
+  'me dá 3 variações do card de preços para eu escolher',
+  'a página pula quando a fonte carrega, CLS alto',
+  'anima o bottom sheet no Expo com Reanimated',
+]) {
+  test(`design é selecionada por relevância em pedido de movimento: "${pedido}"`, () => {
+    const r = selectRelevantSkillsWithProvenance(APP_CHAIN, pedido, 4);
+    const design = r.selected.find((s) => s.alias === 'design');
+    assert.ok(design, `design deveria entrar; selecionadas: ${r.selected.map((s) => s.alias).join(', ')}`);
+    assert.ok(design.score > 0);
+  });
+}
+
+test('pedido de biblioteca de toast acha emil-kowalski', () => {
+  const r = selectRelevantSkillsWithProvenance(APP_CHAIN, 'qual biblioteca uso para toast? o sonner não aparece', 3);
+  assert.ok(r.selected.some((s) => s.alias === 'emil-kowalski'), r.selected.map((s) => s.alias).join(', '));
+});
+
+test('aliases dos fluxos do Emil apontam para design e emil-kowalski no resolver', () => {
+  const resolver = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'core', 'skill-resolver.json'), 'utf-8'));
+  for (const a of ['animate', 'review-animations', 'improve-animations', 'find-animation-opportunities', 'remove-animations', 'prototype', 'apple-design', 'animate-expo', 'fix-layout-shift', 'animation-vocabulary']) {
+    assert.equal(resolver.aliases[a], 'skills/design/SKILL', a);
+  }
+  for (const a of ['pick-ui-library', 'ask-sonner']) {
+    assert.equal(resolver.aliases[a], 'skills/emil-kowalski/SKILL', a);
+  }
+});
+
+test('modo padrão de toda CLI manda pedido-verbo de interface para os fluxos da design', async () => {
+  const { DEFAULT_ORCHESTRATOR_MODE } = await import('../../exporters.js');
+  assert.match(DEFAULT_ORCHESTRATOR_MODE, /Parte C do `references\.md`/);
+  assert.match(DEFAULT_ORCHESTRATOR_MODE, /scripts\/shifts\.cjs/);
+  assert.match(DEFAULT_ORCHESTRATOR_MODE, /lista curada de `emil-kowalski`/);
+});

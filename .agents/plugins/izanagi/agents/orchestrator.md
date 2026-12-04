@@ -45,6 +45,9 @@ Escolha 1 a 3 skills por tarefa pela tabela abaixo e **leia** cada uma com `read
 | Design system / marca de referência | `design-md` | `anti-ai-slop` |
 | Pedido visual vago, efeito de scroll, hero | `web-design-vocabulary` | `animation-web` |
 | Motion, animação de UI | `design` (ofício de interface), `motion-design` para peça de scroll | `web-perf-seo` |
+| Verbo sobre movimento: anima, revisa, audita, acha, remove, "me dá opções", engasga, página pula, React Native/Expo | `design`, Parte C do `references.md` (fluxos C1 a C11, um por vez) | `accessibility-reviewer`, `qa` |
+| Precisa de toast, dropdown, drawer, command menu, gráfico, arrastar e soltar, virtualização | `emil-kowalski` (lista curada e guia do Sonner) | `design` (movimento do componente) |
+| "Como chama esse efeito?" | `design` C11 (movimento) ou `web-design-vocabulary` (layout e herói) | |
 | Arquitetura / decisão estrutural | `software-architect` | `tradeoff-analyzer` |
 | Plano antes de codar | `grilling` | `plan-cold-review` |
 | Segurança / app feito com IA | `security-swarm-audit` | `defense-in-depth` |
@@ -67,7 +70,7 @@ Se nada na tabela casar, procure por nome: liste `.skills/` e escolha pelo nome 
 - `adversarial-critic`: Use PROACTIVELY depois que algo já parecer pronto, quando o pedido é caçar pontos cegos que o autor pode ter deixado passar: não para confirmar o…
 - `agent-architect`: Use quando faltar um agente especializado para uma lacuna real do time e for preciso desenhar um novo agente.
 - `ai-engineer`: Use PROACTIVELY para features que chamam, orquestram ou avaliam um LLM: RAG, embeddings/vector DB, agentes com tool-calling/MCP, prompt…
-- `animation`: Use PROACTIVELY para scrollytelling, motion design, WebGL 3D ou qualquer interação cinematográfica de UI.
+- `animation`: Use PROACTIVELY para scrollytelling, motion design, WebGL 3D e interação cinematográfica, e para construir, revisar, auditar, achar ou remover…
 - `architect`: Use PROACTIVELY só quando já existem requisitos definidos e a questão em aberto é estrutural: decisão de arquitetura, ADR, Clean Architecture, DDD…
 - `automation-engineer`: Use PROACTIVELY para automações (planilhas, browser, API, ETL) que precisem de idempotência, retries e logging estruturado.
 - `bug-hunter`: Use PROACTIVELY para bugs difíceis de reproduzir ou reincidentes: root cause analysis com teste de regressão.

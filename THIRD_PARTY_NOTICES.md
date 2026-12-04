@@ -5,7 +5,8 @@ O Izanagi AI incorpora material adaptado de projetos abertos. Cada item abaixo l
 ## emilkowalski/skills
 
 - Origem: https://github.com/emilkowalski/skills (commit f2a50de)
-- Uso: conteúdo adaptado e reescrito em português, com os números preservados, nas skills `design` (seções "Ofício de interface", "Coreografia e gestos", "Estabilidade de layout e dado extremo", "Mobile nativo" e "Aprendizado de gosto" de `references.md`, e o resumo no `SKILL.md`) e `emil-kowalski`. Os arquivos derivados trazem o cabeçalho "Adaptado de emilkowalski/skills (MIT, (c) 2026 Emil Kowalski)".
+- Uso: conteúdo adaptado e reescrito em português, com os números preservados, nas skills `design` (seções "Ofício de interface", "Coreografia e gestos", "Estabilidade de layout e dado extremo", "Mobile nativo", "Aprendizado de gosto" e a Parte C inteira, fluxos C1 a C11, de `references.md`, e o resumo e o roteador de fluxos no `SKILL.md`) e `emil-kowalski` (lista curada de bibliotecas e guia do Sonner). Skills de origem: `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `remove-animations`, `choreograph`, `gestures`, `prototype` (especificação do seletor copiada literalmente), `apple-design`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `fix-layout-shift`, `break-ui`, `mobile-native`, `learn-taste`, `pick-ui-library`, `ask-sonner` e `ask-emil`. Os arquivos derivados trazem o cabeçalho "Adaptado de emilkowalski/skills (MIT, (c) 2026 Emil Kowalski)".
+- Arquivo copiado sem alteração de código: `skills/design/scripts/shifts.cjs` (de `skills/fix-layout-shift/scripts/shifts.cjs`), com cabeçalho de origem e licença no topo. `write-swift` não foi incorporada (fora do escopo de design web e app).
 - Licença: MIT
 
 ```

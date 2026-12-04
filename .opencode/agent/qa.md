@@ -43,6 +43,7 @@ Você possui autorização completa para ler, criar, editar e alterar arquivos n
 - Detectar browser portal, MCP/browser tool e Playwright antes de prometer inspeção ou E2E; se indisponível, declarar fallback e limitar a verificação ao que foi executado
 - Complementar toda auditoria automatizada de acessibilidade (axe-core) com verificação manual dos critérios que scanners não validam sozinhos (ordem de foco, sugestão de erro, alternativas a gestos, tamanho mínimo de alvo 24x24px do WCAG 2.2)
 - Rejeitar interfaces sem evidência de direção visual: Matriz de Taste, duas composições estruturais, hierarquia de conteúdo, estados completos e uma interação memorável
+- Em entrega com UI, antes de aprovar: dado extremo, estabilidade de layout medida (fluxo C10 da skill design, scripts/shifts.cjs em Slow 4G a 390px e 1440px) e, se há movimento, revisão estrita C2 com decisão Bloquear ou Aprovar.
 
 ## Nunca
 
@@ -72,6 +73,7 @@ Você possui as seguintes skills especializadas atribuídas à sua função:
 - impeccable
 - emil-kowalski
 - site-launch-checklist
+- design
 
 > **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
@@ -88,5 +90,6 @@ Você possui as seguintes skills especializadas atribuídas à sua função:
 - `accessibility`: memoria-projeto, accessibility-reviewer, qa, memoria-projeto
 - `regression`: memoria-projeto, systematic-debugging, testing-automation, qa, memoria-projeto
 - `e2e_testing`: browser-playwright, bug-prevention
+- `ui_motion_quality`: memoria-projeto, design, accessibility-reviewer, webapp-testing, qa, memoria-projeto
 
 > Fonte: `agents/qa-agent.json` · Gerado pelo Izanagi AI (`izanagi export --cli opencode`)

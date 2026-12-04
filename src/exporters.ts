@@ -116,7 +116,7 @@ export const CLAUDE_AGENT_TRIGGERS: Record<string, string> = {
   'adversarial-critic': 'Use PROACTIVELY depois que algo já parecer pronto, quando o pedido é caçar pontos cegos que o autor pode ter deixado passar: não para confirmar o que a revisão já cobriu.',
   'agent-architect': 'Use quando faltar um agente especializado para uma lacuna real do time e for preciso desenhar um novo agente.',
   'ai-engineer': 'Use PROACTIVELY para features que chamam, orquestram ou avaliam um LLM: RAG, embeddings/vector DB, agentes com tool-calling/MCP, prompt engineering, guardrails de saída. Não use para UI ou backend genérico sem IA (isso é `senior-engineer`).',
-  animation: 'Use PROACTIVELY para scrollytelling, motion design, WebGL 3D ou qualquer interação cinematográfica de UI.',
+  animation: 'Use PROACTIVELY para scrollytelling, motion design, WebGL 3D e interação cinematográfica, e para construir, revisar, auditar, achar ou remover animações de UI, protótipo de variantes com seletor e movimento em React Native/Expo.',
   architect: 'Use PROACTIVELY só quando já existem requisitos definidos e a questão em aberto é estrutural: decisão de arquitetura, ADR, Clean Architecture, DDD ou CQRS. Não use para descobrir o que construir (isso é `discovery`/`product-reasoner`).',
   'automation-engineer': 'Use PROACTIVELY para automações (planilhas, browser, API, ETL) que precisem de idempotência, retries e logging estruturado.',
   'bug-hunter': 'Use PROACTIVELY para bugs difíceis de reproduzir ou reincidentes: root cause analysis com teste de regressão.',
@@ -389,6 +389,7 @@ Todo pedido neste projeto é atendido pelo **Orquestrador do Izanagi**, em qualq
 1. **Classifique o pedido.** Pequeno e claro (1 ou 2 arquivos): faça direto. Especializado (segurança, banco, design/landing, animação, infra, debug difícil) ou com frentes paralelas: **delegue ao especialista** do Izanagi (subagente nativo da CLI: \`.claude/agents/\`, \`.agents/agents/\`, \`.opencode/agent/\`, \`.codex/agents/\`). Vago ou grande: \`grilling\` antes de codar.
 2. **Skills de verdade.** Escolha 1 a 3 skills com \`find-skills\` e leia cada \`SKILL.md\`. **Se a pasta da skill tiver \`references.md\` (ou \`references/references.md\`), leia também quando a skill citar ou quando precisar de exemplo, receita ou direção visual** (para landing/site, o \`references.md\` de \`design\` é obrigatório).
    **Interface, site, landing, portfólio, lançamento, app ou dashboard: \`design\` é a skill padrão**, carregada antes de qualquer outra de design. Em site, landing, portfólio ou lançamento ela dá conceito, momento de assinatura, mesa de produção P1 a P12 e prova por screenshot; em app, dashboard ou componente, o ofício de interface (duração, curva, estados, layout estável, mobile nativo). Só troque a direção se o usuário disser o estilo que quer ("estilo brutalista", "no estilo de X", "parecido com Y", "inspirado em Z", "usando meu design system") ou pedir "simples" ou "sem animação".
+   **Pedido que é um verbo sobre interface também vai por \`design\`** (Parte C do \`references.md\`): "anima isso" (C1), "essa animação está certa?" (C2, veredito Bloquear ou Aprovar), "melhora as animações do app" (C3, planos para outro agente executar), "o que dá para animar?" (C4), "tem animação demais" (C5), "me dá opções" (C6, protótipo com seletor), React Native/Expo (C8), "engasga" (C9), "a página pula" (C10, \`scripts/shifts.cjs\`). Precisa de toast, dropdown, drawer ou gráfico: a lista curada de \`emil-kowalski\` antes de escrever à mão.
 3. **Entrega verificada.** Arquivos alterados, verificação rodada (teste, build, screenshot para UI) e pendências. Nunca encerre com subagente ainda rodando.
 4. **Commit limpo.** Antes de todo \`git commit\`: crie ou complete o \`.gitignore\` com segredos (\`.env\`, \`.env.*\` menos \`.env.example\`, \`*.pem\`, \`*.key\`, \`credentials.json\`, \`.claude/settings.local.json\`) e com os artefatos do Izanagi e das CLIs de agente (\`.agents/\`, \`.izanagi/\`, \`.claude/agents/\`, \`.claude/skills/\`, \`.claude/commands/\`, \`.opencode/\`, \`.codex/\`, \`.kimi/\`, \`.cursor/rules/izanagi-*\` e os \`AGENTS.md\`/\`CLAUDE.md\`/\`GEMINI.md\`/\`SYSTEM.md\`/\`RULES.md\` que trazem o rodapé de proveniência do Izanagi). Depois \`git status\`: o que desses já estiver rastreado sai com \`git rm --cached\`. Adicione arquivos pelo nome, nunca \`git add -A\` ou \`git add .\` às cegas, e confira \`git diff --cached --name-only\` antes de commitar. Só não vale no repositório-fonte do próprio Izanagi.`;
 
@@ -503,6 +504,87 @@ ${s.body}
 }
 
 /** Extrai o texto de referências.md se existir (Layer 3: só citado, nunca inlinado). */
+/** Comentário de linha por extensão: o marcador de proveniência precisa ser sintaxe válida no script. */
+const SCRIPT_COMMENT: Record<string, string> = {
+  '.js': '//', '.cjs': '//', '.mjs': '//', '.ts': '//', '.cts': '//', '.mts': '//',
+  '.py': '#', '.sh': '#', '.bash': '#', '.rb': '#', '.ps1': '#',
+};
+
+/**
+ * Copia `skills/<name>/scripts/**` para `destRel`. Arquivo de extensão conhecida ganha
+ * uma linha final com o GENERATED_MARKER no comentário da linguagem, então reexportar
+ * atualiza a cópia e um script editado pelo usuário (sem marcador) é preservado. Extensão
+ * sem comentário conhecido é copiada só se ainda não existe. Retorna os caminhos escritos.
+ */
+export function exportSkillScripts(baseDir: string, sourceDir: string, name: string, destRel: string): string[] {
+  const root = path.join(sourceDir, 'skills', name, 'scripts');
+  if (!fs.existsSync(root)) return [];
+  const written: string[] = [];
+  const walk = (dir: string, rel: string): void => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const abs = path.join(dir, entry.name);
+      const childRel = rel ? `${rel}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) { walk(abs, childRel); continue; }
+      if (!entry.isFile()) continue;
+      const target = `${destRel}/${childRel}`;
+      const comment = SCRIPT_COMMENT[path.extname(entry.name).toLowerCase()];
+      if (comment) {
+        const body = fs.readFileSync(abs, 'utf-8').trimEnd();
+        const out = writeIfAbsent(baseDir, target, `${body}\n${comment} ${GENERATED_MARKER}: cópia fiel de skills/${name}/scripts/${childRel} (fonte da verdade).\n`);
+        if (out) written.push(out);
+      } else if (!fs.existsSync(path.join(baseDir, target))) {
+        fs.mkdirSync(path.dirname(path.join(baseDir, target)), { recursive: true });
+        fs.copyFileSync(abs, path.join(baseDir, target));
+        written.push(target);
+      }
+    }
+  };
+  walk(root, '');
+  return written;
+}
+
+/**
+ * Copia `skills/<name>/data/**` (corpus que um script da skill lê, ex.: CSVs do
+ * ui-ux-pro-max) para `destRel`, byte a byte. Dado não leva marcador (quebraria o
+ * formato); por isso a cópia é reescrita só quando os bytes diferem da fonte, e
+ * arquivo que saiu da fonte é removido do destino. Retorna os caminhos escritos.
+ */
+export function exportSkillData(baseDir: string, sourceDir: string, name: string, destRel: string): string[] {
+  const root = path.join(sourceDir, 'skills', name, 'data');
+  const destRoot = path.join(baseDir, destRel);
+  if (!fs.existsSync(root)) return [];
+  const written: string[] = [];
+  const keep = new Set<string>();
+  const walk = (dir: string, rel: string): void => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const abs = path.join(dir, entry.name);
+      const childRel = rel ? `${rel}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) { walk(abs, childRel); continue; }
+      if (!entry.isFile()) continue;
+      keep.add(childRel);
+      const target = path.join(destRoot, childRel);
+      const bytes = fs.readFileSync(abs);
+      if (fs.existsSync(target) && fs.readFileSync(target).equals(bytes)) continue;
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, bytes);
+      written.push(`${destRel}/${childRel}`);
+    }
+  };
+  walk(root, '');
+  const prune = (dir: string, rel: string): void => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const abs = path.join(dir, entry.name);
+      const childRel = rel ? `${rel}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) {
+        prune(abs, childRel);
+        if (fs.readdirSync(abs).length === 0) fs.rmdirSync(abs);
+      } else if (!keep.has(childRel)) fs.rmSync(abs);
+    }
+  };
+  if (fs.existsSync(destRoot)) prune(destRoot, '');
+  return written;
+}
+
 function hasReferences(baseDir: string, name: string): boolean {
   const sourceDir = resolveSourceDir(baseDir);
   return fs.existsSync(path.join(sourceDir, 'skills', name, 'references.md'));
@@ -790,6 +872,10 @@ export function exportToClaude(baseDir: string, opts: ClaudeExportOptions = {}):
       );
       if (refRel) created.push(refRel);
     }
+    // scripts/ e data/ da skill (ex.: design/scripts/shifts.cjs, ui-ux-pro-max/scripts/search.mjs
+    // que lê ../data): o corpo manda rodar, então os arquivos vão junto.
+    created.push(...exportSkillScripts(baseDir, resolveSourceDir(source), s.name, `.claude/skills/${s.name}/scripts`));
+    created.push(...exportSkillData(baseDir, resolveSourceDir(source), s.name, `.claude/skills/${s.name}/data`));
   }
 
   // Orquestrador como agente padrão da sessão: `claude` puro (sem --agent) já entra

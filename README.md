@@ -338,7 +338,19 @@ references:
 ---
 ```
 
-Seguido de seções fixas: *Triggering Criteria*, *Step-by-Step Workflow*, *Verification Steps*, *Common Rationalizations* e *Red Flags*. O consumo é por **progressive disclosure** (`izanagi skill inspect`, ou `izanagi-next skill show`, carrega só o módulo necessário); skills nunca rodam isoladas — encadeiam via `compositions` do `core/skill-resolver.json` (258 aliases, 16 composições).
+Seguido de seções fixas: *Triggering Criteria*, *Step-by-Step Workflow*, *Verification Steps*, *Common Rationalizations* e *Red Flags*. O consumo é por **progressive disclosure** (`izanagi skill inspect`, ou `izanagi-next skill show`, carrega só o módulo necessário); skills nunca rodam isoladas: encadeiam via `compositions` do `core/skill-resolver.json` (361 aliases, 17 composições). Uma skill pode trazer `references.md` (lido sob demanda) e `scripts/` (ferramenta que a skill manda copiar e rodar), e os dois viajam para todo destino: `.skills/`, `.claude/skills/`, catálogo global e biblioteca do Antigravity.
+
+### `design`: a skill padrão de toda interface
+
+Site, landing, portfólio, app, dashboard ou componente começam por `design`, que o runtime põe primeiro em pedido de site e acha por relevância em pedido de movimento. Três partes, lidas só a que o pedido pede:
+
+| Parte | Quando | O que entrega |
+|---|---|---|
+| A, marketing | site, landing, portfólio, lançamento | conceito em uma frase, momento de assinatura, receitas E1 a E25, camada de acabamento A1 a A10, mesa de produção P1 a P12, prova por screenshot |
+| B, ofício de interface | site e app | duração por componente, curvas, origem no gatilho, coreografia, gestos, layout estável, dado extremo, mobile nativo, aprendizado de gosto no `DESIGN.md` |
+| C, fluxos de trabalho | o pedido é um verbo | C1 construir animação · C2 revisão com veredito Bloquear ou Aprovar · C3 auditoria com planos para outro agente executar · C4 achar e C5 remover animações · C6 protótipo com seletor de variantes · C7 movimento fluido da Apple · C8 React Native e Expo · C9 quadro perdido · C10 layout shift com `scripts/shifts.cjs` e vídeo antes e depois · C11 vocabulário de movimento |
+
+As partes B e C e a lista curada de bibliotecas de `emil-kowalski` são adaptadas de [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT, ver [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). Quem usa: orchestrator, animation, senior-engineer, discovery, form-engineer, adversarial-critic, qa, techlead e bug-hunter, cada um com a cadeia do seu papel (ex.: `qa` revisa movimento com C2 e mede layout com C10 antes de aprovar UI).
 
 ---
 

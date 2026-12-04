@@ -9,7 +9,7 @@ Quem não sabe o nome do efeito pede "deixa mais bonito" e recebe o template de 
 
 ## Quando usar
 
-Ao receber pedido de site, landing ou seção com descrição vaga, e ao escrever a direção visual antes de codar. Combine com `design-directions` (escolher a direção) e `anti-ai-slop` (auditar o resultado).
+Ao receber pedido de site, landing ou seção com descrição vaga, e ao escrever a direção visual antes de codar. Combine com `design-directions` (escolher a direção) e `anti-ai-slop` (auditar o resultado). Nome de efeito de **movimento de UI** (pop in, rubber-banding, morph, shared element transition, origin-aware, stagger, mola e seus parâmetros): glossário completo na skill `design`, fluxo C11 do `references.md`. Esta skill cobre scroll, seção e herói.
 
 ## Efeitos de scroll
 

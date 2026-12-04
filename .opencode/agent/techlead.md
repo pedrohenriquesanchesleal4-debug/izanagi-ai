@@ -78,6 +78,7 @@ Você possui as seguintes skills especializadas atribuídas à sua função:
 - emil-kowalski
 - plan-cold-review
 - design-md
+- design
 
 > **Referências**: se a pasta da skill tiver `references.md` (ou `references/references.md`), leia-o quando a skill citar ou quando precisar de exemplo, receita de código ou direção visual. Para landing, site ou portfólio, `design/references.md` é leitura obrigatória antes de codar.
 >
@@ -93,5 +94,6 @@ Você possui as seguintes skills especializadas atribuídas à sua função:
 - `mentor`: memoria-projeto, tech-lead, professor-modo, memoria-projeto
 - `unblock`: memoria-projeto, tech-lead, systematic-debugging, agentic-coding, memoria-projeto
 - `strict_review`: senior-code-reviewer, solid-validator, dry-kiss-yagni-validator, clean-code-validator, technical-debt-analyzer
+- `ui_review`: memoria-projeto, design, emil-kowalski, accessibility-reviewer, senior-code-reviewer, memoria-projeto
 
 > Fonte: `agents/techlead-agent.json` · Gerado pelo Izanagi AI (`izanagi export --cli opencode`)

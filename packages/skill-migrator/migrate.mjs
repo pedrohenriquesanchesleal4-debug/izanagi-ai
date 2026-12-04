@@ -774,6 +774,34 @@ async function exists(p) {
   }
 }
 
+/** Pastas de apoio de uma skill que viajam inteiras para o catálogo v2. */
+export const SKILL_ASSET_DIRS = ["scripts", "data"];
+
+/**
+ * Copia uma árvore byte a byte (determinística: ordem alfabética, sem
+ * transformação). Usada para `scripts/` de uma skill: ferramenta executável
+ * que o corpo da skill manda copiar e rodar (ex.: design/scripts/shifts.cjs).
+ * O destino é recriado do zero para não sobrar arquivo removido na fonte.
+ */
+async function copyTreeExact(src, dest) {
+  await rm(dest, { recursive: true, force: true });
+  let count = 0;
+  async function walk(from, to) {
+    await mkdir(to, { recursive: true });
+    const entries = await readdir(from, { withFileTypes: true });
+    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+      const abs = path.join(from, entry.name);
+      if (entry.isDirectory()) await walk(abs, path.join(to, entry.name));
+      else if (entry.isFile()) {
+        await writeFile(path.join(to, entry.name), await readFile(abs));
+        count += 1;
+      }
+    }
+  }
+  await walk(src, dest);
+  return count;
+}
+
 /** Hash estável de uma árvore de diretórios (paths + sha256 dos conteúdos). */
 export async function hashTree(root) {
   const files = [];
@@ -826,6 +854,8 @@ export async function migrateAll({ srcRoot, destRoot, dryRun = false }) {
     total: skillDirs.length,
     migrated: [],
     referencesCopied: 0,
+    scriptsCopied: 0,
+    dataCopied: 0,
     failures: [],
   };
 
@@ -885,6 +915,20 @@ export async function migrateAll({ srcRoot, destRoot, dryRun = false }) {
             refBytes
           );
           report.referencesCopied += 1;
+        }
+
+        // scripts/ e data/ viajam juntos, byte a byte: o corpo da skill manda
+        // rodar o script (ex.: design/scripts/shifts.cjs) e o script lê ../data
+        // (ex.: ui-ux-pro-max/scripts/search.mjs). Sem eles a instrução quebra.
+        for (const assetDir of SKILL_ASSET_DIRS) {
+          const assetSrc = path.join(srcSkillDir, assetDir);
+          if (await exists(assetSrc)) {
+            const copied = await copyTreeExact(assetSrc, path.join(destSkillDir, assetDir));
+            if (assetDir === "scripts") report.scriptsCopied += copied;
+            else report.dataCopied += copied;
+          } else {
+            await rm(path.join(destSkillDir, assetDir), { recursive: true, force: true });
+          }
         }
       }
       report.migrated.push(entry);

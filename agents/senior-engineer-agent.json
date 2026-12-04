@@ -105,6 +105,20 @@
       "design-taste",
       "browser-playwright",
       "refactoring-specialist"
+    ],
+    "native_motion": [
+      "memoria-projeto",
+      "design",
+      "mobile-dev",
+      "tdd",
+      "qa"
+    ],
+    "ui_component": [
+      "memoria-projeto",
+      "design",
+      "emil-kowalski",
+      "react-next-practices",
+      "qa"
     ]
   },
   "always": [

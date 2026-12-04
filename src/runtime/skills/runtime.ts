@@ -105,9 +105,12 @@ const DOMAIN_SKILL_SYNONYMS: Record<string, string[]> = {
   'refero-styles': ['ui', 'ux', 'frontend', 'landing', 'page', 'site', 'web', 'interface', 'tela', 'dashboard', 'design', 'saas', 'referencia'],
   'accessibility-reviewer': ['ui', 'ux', 'frontend', 'landing', 'page', 'site', 'web', 'interface', 'tela', 'form', 'formulario', 'acessibilidade', 'wcag', 'a11y', 'aria', 'contraste', 'teclado'],
   'ux-reviewer': ['ui', 'ux', 'frontend', 'landing', 'page', 'site', 'web', 'interface', 'tela', 'fluxo', 'conversao', 'checkout', 'onboarding', 'usabilidade', 'nielsen'],
+  // design: skill padrão de interface; os fluxos C1 a C11 respondem a pedido de movimento, revisão,
+  // protótipo, layout que pula e animação nativa, não só a "site".
+  'design': ['landing', 'site', 'website', 'portfolio', 'institucional', 'lancamento', 'marca', 'brand', 'hero', 'awwwards', 'premium', 'memoravel', 'conceito', 'cinematic', 'interface', 'dashboard', 'componente', 'popover', 'modal', 'dropdown', 'toast', 'drawer', 'tooltip', 'hover', 'transicao', 'interacao', 'polir', 'craft', 'cls', 'ui', 'ux', 'frontend', 'tela', 'app', 'component', 'animacao', 'animacoes', 'animation', 'animar', 'anima', 'motion', 'movimento', 'sheet', 'gesto', 'arrastar', 'swipe', 'prototipo', 'variantes', 'variacoes', 'engasga', 'travando', 'jank', 'pula', 'reanimated', 'expo', 'haptics', 'easing', 'mola', 'spring'],
+  'emil-kowalski': ['ui', 'componente', 'component', 'biblioteca', 'library', 'toast', 'sonner', 'dropdown', 'drawer', 'modal', 'borda', 'sombra', 'shadow', 'cmdk', 'virtualizacao', 'dnd', 'numberflow'],
   'motion-design': ['ui', 'frontend', 'landing', 'page', 'site', 'animacao', 'animation', 'scroll', 'gsap', 'motion', 'transicao', 'interacao', 'cinematic'],
   'animation-web': ['ui', 'frontend', 'landing', 'page', 'site', 'animacao', 'animation', 'scroll', 'scrollytelling', 'parallax', 'canvas', 'cinematic'],
-  design: ['landing', 'site', 'website', 'portfolio', 'institucional', 'lancamento', 'marca', 'brand', 'hero', 'awwwards', 'premium', 'memoravel', 'conceito', 'cinematic', 'interface', 'dashboard', 'componente', 'popover', 'modal', 'dropdown', 'toast', 'drawer', 'tooltip', 'hover', 'transicao', 'interacao', 'polir', 'craft', 'cls'],
   'webgl-3d': ['3d', 'webgl', 'three', 'threejs', 'r3f', 'shader', 'glsl', 'particulas', 'canvas'],
   'web-forms': ['form', 'formulario', 'input', 'checkout', 'cadastro', 'login', 'wizard', 'validacao', 'zod'],
   'conversion-copywriting': ['landing', 'page', 'site', 'copy', 'copywriting', 'headline', 'cta', 'conversao', 'vendas', 'pricing', 'onboarding'],

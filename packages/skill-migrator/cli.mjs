@@ -191,7 +191,7 @@ function formatReport(report) {
       .join(" · ")}`
   );
   lines.push(
-    `Total: ${report.total} | Migradas: ${report.migrated.length} | Referências copiadas: ${report.referencesCopied} | Falhas: ${report.failures.length} | Tempo: ${(report.elapsedMs / 1000).toFixed(2)}s`
+    `Total: ${report.total} | Migradas: ${report.migrated.length} | Referências copiadas: ${report.referencesCopied} | Scripts copiados: ${report.scriptsCopied ?? 0} | Dados copiados: ${report.dataCopied ?? 0} | Falhas: ${report.failures.length} | Tempo: ${(report.elapsedMs / 1000).toFixed(2)}s`
   );
   if (report.treeHash) {
     lines.push(`Tree hash (sha256): ${report.treeHash}`);
